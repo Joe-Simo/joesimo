@@ -21,10 +21,13 @@ import {
 import { HeroNameParticles } from "@/components/site/hero-name-particles";
 import { SiteIcon } from "@/components/site/site-icons";
 import {
+  affiliateDisclosure,
   credentialIssuers,
   credentialGroups,
   blogPosts,
   finishedPrivateProductSlugs,
+  hubStores,
+  nordVpnAffiliateLink,
   standaloneLiveProducts,
   isHomepageProject,
   latestBlogPost,
@@ -40,6 +43,7 @@ import {
   type PublicProjectCaseStudy,
   type PortfolioSection,
   type SiteAction,
+  type StandaloneProduct,
 } from "@/lib/site-data";
 
 type JoeHomeAppProps = {
@@ -598,6 +602,104 @@ function GitHubSection({
   );
 }
 
+function HubSection() {
+  const renderStoreCard = (product: StandaloneProduct) => (
+    <a
+      aria-label={
+        product.link.ariaLabel ?? `${product.link.label} in a new tab`
+      }
+      className="joe-product-card"
+      data-product-slug={product.slug}
+      href={product.link.href}
+      key={product.slug}
+      rel="noreferrer"
+      target="_blank"
+    >
+      <span className="joe-product-card-mark">
+        <SiteIcon aria-hidden iconKey="appWindow" />
+      </span>
+      <div className="joe-product-card-copy">
+        <h3>{actionTitle(product.link.label)}</h3>
+        <p>{product.summary}</p>
+      </div>
+      <span className="joe-product-card-meta">
+        {domainLabel(product.link.href)}
+      </span>
+      <ArrowRight aria-hidden className="joe-product-card-icon" />
+      <ExternalCue show={product.link.external} />
+    </a>
+  );
+
+  return (
+    <section
+      aria-labelledby="hub-title"
+      className="joe-section joe-hub"
+      data-section-id="hub"
+      id="hub"
+    >
+      <div className="site-shell">
+        <div
+          className="joe-section-head joe-section-head-compact"
+          data-joe-reveal
+        >
+          <p className="joe-section-label">
+            <T en="Hub" es="Centro" />
+          </p>
+          <h2 id="hub-title" tabIndex={-1}>
+            <T
+              en="Stores and recommendations"
+              es="Tiendas y recomendaciones"
+            />
+          </h2>
+        </div>
+        <div className="joe-product-block">
+          <div className="joe-product-block-head joe-product-block-head-compact">
+            <p className="joe-section-label">
+              <T en="Stores" es="Tiendas" />
+            </p>
+            <h3 id="hub-stores-title">
+              <T en="Shops I run" es="Tiendas que opero" />
+            </h3>
+          </div>
+          <div aria-labelledby="hub-stores-title" className="joe-product-grid">
+            {hubStores.map((product) => renderStoreCard(product))}
+            <article className="joe-vpn-card">
+              <div className="joe-vpn-card-copy">
+                <h3>
+                  <T en="Recommended: NordVPN" es="Recomendado: NordVPN" />
+                </h3>
+                <p>
+                  <T
+                    en="The VPN I recommend for playing ChessLM and browsing from anywhere, including school and work networks."
+                    es="La VPN que recomiendo para jugar ChessLM y navegar desde cualquier lugar, incluidas las redes de la escuela y el trabajo."
+                  />
+                </p>
+                <p className="joe-vpn-disclosure">
+                  <T
+                    en={affiliateDisclosure}
+                    es="Divulgación: este es un enlace de afiliado. Si compras a través de él, puedo ganar una comisión sin costo extra para ti."
+                  />
+                </p>
+              </div>
+              <a
+                aria-label={nordVpnAffiliateLink.ariaLabel}
+                className="joe-vpn-button"
+                href={nordVpnAffiliateLink.href}
+                rel="noreferrer sponsored"
+                target="_blank"
+              >
+                <T en="Get NordVPN" es="Obtener NordVPN" />
+                <ArrowRight aria-hidden className="joe-vpn-button-icon" />
+                <ExternalCue show />
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function SystemsSection({ roles }: { roles: readonly ProudRole[] }) {
   const section = portfolioSection("systems");
   const systemNodes = [
@@ -910,6 +1012,7 @@ export function JoeHomeApp(props: JoeHomeAppProps) {
             projects={props.projects}
             repositories={props.githubRepositories}
           />
+          <HubSection />
           <SystemsSection roles={props.proudRoles} />
           <CredentialsSection credentials={props.learningCredentials} />
           <CommunitySection moments={props.communityHighlights} />

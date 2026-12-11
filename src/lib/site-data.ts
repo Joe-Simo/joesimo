@@ -741,6 +741,49 @@ export const standaloneLiveProducts: readonly StandaloneProduct[] = [
   },
 ];
 
+// Stores Joe runs, shown in the homepage hub section with the same card
+// treatment as the live products above.
+export const hubStores: readonly StandaloneProduct[] = [
+  {
+    slug: "wagwoven",
+    summary: "Personalized gifts for dog lovers, printed to order.",
+    link: {
+      id: "open-wagwoven",
+      label: "Open WagWoven",
+      href: "https://wagwoven.com",
+      external: true,
+      ariaLabel: "Open WagWoven in a new tab",
+      kind: "primary",
+    },
+  },
+  {
+    slug: "gumroad-store",
+    summary: "Digital templates, planners, and packs from the joesimo store.",
+    link: {
+      id: "open-gumroad-store",
+      label: "Open Gumroad store",
+      href: "https://joesimo.gumroad.com",
+      external: true,
+      ariaLabel: "Open the joesimo Gumroad store in a new tab",
+      kind: "primary",
+    },
+  },
+];
+
+// NordVPN affiliate recommendation (affiliate ID 163270). The disclosure
+// copy must stay next to the link wherever it renders.
+export const nordVpnAffiliateLink: SiteAction = {
+  id: "get-nordvpn",
+  label: "Get NordVPN",
+  href: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=163270&url_id=902",
+  external: true,
+  ariaLabel: "Get NordVPN in a new tab",
+  kind: "primary",
+};
+
+export const affiliateDisclosure =
+  "Disclosure: this is an affiliate link. If you buy through it, I may earn a commission at no extra cost to you.";
+
 // sim0.com serves a coming-soon page. Note: the page's particle canvas
 // throws an uncaught IndexSizeError (getImageData on a zero-width canvas) in
 // automated/headless Chromium contexts, though interactive browsers render

@@ -4115,6 +4115,10 @@ header nav a[aria-current="location"]::after {
   grid-column: 1 / -1;
 }
 
+.joe-page-grid > .joe-hub {
+  grid-column: 1 / -1;
+}
+
 .joe-page-grid > .joe-systems {
   grid-column: 1 / -1;
 }
@@ -4568,6 +4572,7 @@ header nav a[aria-current="location"]::after {
 }
 
 .joe-page-grid .joe-github .joe-section-head,
+.joe-page-grid .joe-hub .joe-section-head,
 .joe-page-grid .joe-systems .joe-section-head,
 .joe-page-grid .joe-credentials .joe-section-head {
   align-items: end;
@@ -4582,6 +4587,7 @@ header nav a[aria-current="location"]::after {
 }
 
 .joe-page-grid .joe-github .joe-section-head-compact,
+.joe-page-grid .joe-hub .joe-section-head-compact,
 .joe-page-grid .joe-systems .joe-section-head-compact,
 .joe-page-grid .joe-credentials .joe-section-head-compact {
   grid-template-areas: "label title";
@@ -4590,12 +4596,14 @@ header nav a[aria-current="location"]::after {
 }
 
 .joe-page-grid .joe-github .joe-section-head .joe-section-label,
+.joe-page-grid .joe-hub .joe-section-head .joe-section-label,
 .joe-page-grid .joe-systems .joe-section-head .joe-section-label,
 .joe-page-grid .joe-credentials .joe-section-head .joe-section-label {
   grid-area: label;
 }
 
 .joe-page-grid .joe-github .joe-section-head h2,
+.joe-page-grid .joe-hub .joe-section-head h2,
 .joe-page-grid .joe-systems .joe-section-head h2,
 .joe-page-grid .joe-credentials .joe-section-head h2 {
   font-size: clamp(2.1rem, 4vw, 3.65rem);
@@ -4851,6 +4859,85 @@ header nav a[aria-current="location"]::after {
 .joe-page-grid .joe-product-card:hover .joe-product-card-icon,
 .joe-page-grid .joe-product-card:focus-visible .joe-product-card-icon {
   transform: translateX(2px);
+}
+
+.joe-page-grid .joe-vpn-card {
+  align-items: center;
+  background: var(--joe-bg);
+  border-bottom: 1px solid var(--joe-line);
+  border-right: 1px solid var(--joe-line);
+  display: grid;
+  gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: clamp(1.1rem, 2.2vw, 1.7rem);
+}
+
+.joe-page-grid .joe-vpn-card-copy {
+  display: grid;
+  gap: 0.48rem;
+  min-width: 0;
+}
+
+.joe-page-grid .joe-vpn-card-copy h3 {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 560;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.joe-page-grid .joe-vpn-card-copy p {
+  color: var(--joe-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.joe-page-grid .joe-vpn-card-copy .joe-vpn-disclosure {
+  font-size: 0.78rem;
+}
+
+.joe-page-grid .joe-vpn-button {
+  align-items: center;
+  border: 1px solid var(--joe-line-strong);
+  border-radius: 999px;
+  color: var(--joe-ink);
+  display: inline-flex;
+  font-size: 0.92rem;
+  font-weight: 560;
+  gap: 0.5rem;
+  line-height: 1.2;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.joe-page-grid .joe-vpn-button:hover,
+.joe-page-grid .joe-vpn-button:focus-visible {
+  background: color-mix(in oklab, var(--foreground) 4%, var(--joe-bg));
+  border-color: var(--joe-line-strong);
+}
+
+.joe-page-grid .joe-vpn-button-icon {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.joe-page-grid .joe-vpn-button:hover .joe-vpn-button-icon,
+.joe-page-grid .joe-vpn-button:focus-visible .joe-vpn-button-icon {
+  transform: translateX(2px);
+}
+
+@media (max-width: 760px) {
+  .joe-page-grid .joe-vpn-card {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .joe-page-grid .joe-systems .joe-timeline article,
@@ -5133,6 +5220,7 @@ header nav a[aria-current="location"]::after {
   }
 
   .joe-page-grid .joe-github .joe-section-head,
+  .joe-page-grid .joe-hub .joe-section-head,
   .joe-page-grid .joe-product-block-head,
   .joe-page-grid .joe-case-study-block-head,
   .joe-page-grid .joe-systems .joe-section-head,
@@ -5147,6 +5235,7 @@ header nav a[aria-current="location"]::after {
   }
 
   .joe-page-grid .joe-github .joe-section-head-compact,
+  .joe-page-grid .joe-hub .joe-section-head-compact,
   .joe-page-grid .joe-product-block-head-compact,
   .joe-page-grid .joe-systems .joe-section-head-compact,
   .joe-page-grid .joe-credentials .joe-section-head-compact {
