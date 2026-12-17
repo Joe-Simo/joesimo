@@ -3,9 +3,9 @@ import { expect, test } from "@playwright/test";
 import {
   blockHeavyMedia,
   collectConsoleProblems,
-  expectHomeCaseStudyLinks,
   expectHomeDestinationLink,
   expectHomeDestinationSection,
+  expectHomeWorkLinks,
   expectPageHealthy,
 } from "./helpers";
 
@@ -105,8 +105,7 @@ test.describe("Joe Simo desktop homepage navigation", () => {
     await expect(
       workSection.locator('.joe-github-card[data-visibility="private"]'),
     ).toHaveCount(0);
-    await expect(workSection.locator(".joe-product-card")).toHaveCount(4);
-    await expectHomeCaseStudyLinks(workSection);
+    await expectHomeWorkLinks(workSection);
     await expect(
       workSection.locator('.joe-case-study-link[href="/work/chesslm"]'),
     ).toBeVisible();

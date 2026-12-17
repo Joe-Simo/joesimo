@@ -701,6 +701,7 @@ header nav a[aria-current="location"]::after {
 .joe-hero,
 .joe-section,
 .joe-section h2,
+.joe-product-card[id],
 #contact {
   scroll-margin-top: 5rem;
 }
@@ -4847,6 +4848,37 @@ header nav a[aria-current="location"]::after {
   text-transform: uppercase;
 }
 
+.joe-product-title-link::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.joe-product-card-meta:has(.joe-product-nomination) {
+  align-items: center;
+  column-gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.joe-product-nomination {
+  align-items: center;
+  color: var(--joe-ink);
+  display: inline-flex;
+  font: 500 0.82rem/1.35 var(--font-geist-sans), sans-serif;
+  min-height: 2.75rem;
+  position: relative;
+  text-decoration: underline;
+  text-decoration-color: var(--joe-line-strong);
+  text-transform: none;
+  text-underline-offset: 3px;
+}
+
+.joe-product-nomination:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
 .joe-page-grid .joe-github-card-icon,
 .joe-page-grid .joe-product-card-icon {
   grid-area: icon;
@@ -5143,6 +5175,10 @@ header nav a[aria-current="location"]::after {
   .joe-page-grid .joe-product-grid,
   .joe-page-grid .joe-case-study-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .joe-product-block .joe-product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .joe-page-grid .joe-work-card[data-featured="true"],

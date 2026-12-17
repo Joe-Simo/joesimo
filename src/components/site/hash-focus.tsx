@@ -29,7 +29,7 @@ function targetsForHash(hash: string) {
     };
   }
 
-  const containingSection = target.closest<HTMLElement>("section");
+  const containingSection = target.closest<HTMLElement>("article, section");
 
   return {
     focusTarget: target.querySelector<HTMLElement>("h1, h2, h3") ?? target,

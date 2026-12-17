@@ -1,6 +1,10 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { blogPosts } from "../../src/lib/site-data";
+import {
+  blogPosts,
+  finishedPrivateProductSlugs,
+  standaloneLiveProducts,
+} from "../../src/lib/site-data";
 
 export const completedRoute = "preview,runtime,api,ship,changes";
 export const workRoutes = [
@@ -113,7 +117,17 @@ export async function expectHomeDestinationSection(
   return section;
 }
 
-export async function expectHomeCaseStudyLinks(section: Locator) {
+export async function expectHomeWorkLinks(section: Locator) {
+  await expect(section.locator(".joe-product-card")).toHaveCount(
+    finishedPrivateProductSlugs.length + standaloneLiveProducts.length,
+  );
+  const kindHelps = section.locator('[data-product-slug="kind-helps"]');
+  await expect(
+    kindHelps.getByRole("link", { name: /Kind Helps/ }),
+  ).toHaveAttribute("href", "https://kindhelps.com");
+  await expect(
+    kindHelps.getByRole("link", { name: /Awwwards Nominee/ }),
+  ).toHaveAttribute("href", "https://www.awwwards.com/sites/kind-helps");
   await expect(
     section.locator('.joe-case-study-link[href^="/work/"]'),
   ).toHaveCount(workRoutes.length);

@@ -52,6 +52,8 @@ test.describe("mobile visual regression", () => {
     await expect(
       productBlock.getByRole("heading", { name: "Official product links" }),
     ).toBeVisible();
+    // The grid is taller than one screen. Keep the sticky navigation out of the product-only capture.
+    await page.locator(".site-header").evaluate((header) => { header.style.position = "static"; });
     await expect(productBlock).toHaveScreenshot("work-mobile-dark.png", {
       maxDiffPixelRatio: 0.02,
     });

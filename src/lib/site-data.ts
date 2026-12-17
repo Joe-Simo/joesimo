@@ -681,7 +681,9 @@ export const astrosimoLink: SiteAction = {
 export type StandaloneProduct = {
   slug: string;
   summary: string;
+  summaryEs?: string;
   link: SiteAction;
+  awwwardsNomination?: string;
 };
 
 // Live products without a case study yet. They render in the same
@@ -738,6 +740,19 @@ export const standaloneLiveProducts: readonly StandaloneProduct[] = [
       ariaLabel: "Open Goblins OS in a new tab",
       kind: "primary",
     },
+  },
+  {
+    slug: "kind-helps",
+    summary: "A free app for parish volunteers who make home visits.",
+    summaryEs: "Una app gratuita para voluntarios de parroquias que visitan hogares.",
+    link: {
+      id: "open-kind-helps",
+      label: "Open Kind Helps",
+      href: "https://kindhelps.com",
+      external: true,
+      kind: "primary",
+    },
+    awwwardsNomination: "https://www.awwwards.com/sites/kind-helps",
   },
 ];
 

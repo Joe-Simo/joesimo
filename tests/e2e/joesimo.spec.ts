@@ -3,9 +3,9 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { blogPosts, joeProfile } from "../../src/lib/site-data";
 import {
   collectConsoleProblems,
-  expectHomeCaseStudyLinks,
   expectHomeDestinationLink,
   expectHomeDestinationSection,
+  expectHomeWorkLinks,
   expectNoVisibleScrollbar,
   expectPageHealthy,
   expectProjectMediaFramesContained,
@@ -166,7 +166,12 @@ test.describe("Joe Simo personal site", () => {
 
     const pageText = await page.locator("body").innerText();
 
-    expect(pageText).not.toMatch(
+    const nomination = page.locator(
+      '#work [data-product-slug="kind-helps"] a[href="https://www.awwwards.com/sites/kind-helps"]',
+    );
+    await expect(nomination).toBeVisible();
+    await expect(nomination).toContainText("Awwwards Nominee");
+    expect(pageText.replace("Awwwards Nominee", "")).not.toMatch(
       /Operated sim0 case|Run The Case|placeholder|fake|scraped|awwwards|site of the year|public trail|famous developers|GSAP|WebGL|proof route|owned frames|readable product surface/i,
     );
     expect(pageText).not.toMatch(/\bID (#|\w)/i);
@@ -328,8 +333,7 @@ test.describe("Joe Simo personal site", () => {
     await expect(
       workSection.locator('.joe-github-card[data-visibility="private"]'),
     ).toHaveCount(0);
-    await expect(workSection.locator(".joe-product-card")).toHaveCount(4);
-    await expectHomeCaseStudyLinks(workSection);
+    await expectHomeWorkLinks(workSection);
     for (const route of workRoutes) {
       await expect(
         workSection.locator(`.joe-case-study-link[href="${route.path}"]`),
@@ -731,8 +735,8 @@ test.describe("Joe Simo personal site", () => {
     await expect(footer.getByRole("link", { name: /blog/i })).toHaveCount(0);
     await expect(footer.getByRole("link", { name: /contact/i })).toHaveCount(0);
     await expect(
-      footer.getByRole("link", {
-        name: /github|linkedin|youtube|v0|x/i,
+      socialNav.getByRole("link", {
+        name: /^(github|linkedin|youtube|v0|x)\b/i,
       }),
     ).toHaveCount(5);
 
@@ -821,6 +825,15 @@ test.describe("Joe Simo personal site", () => {
     ).toHaveCount(0);
 
     await expectPageHealthy(page, problems);
+  });
+
+  test("lands on the Kind Helps nomination from its shared link", async ({ page }) => {
+    await page.goto("/?lang=es#kind-helps");
+    const card = page.locator("#kind-helps");
+    await expect(card.getByRole("heading")).toBeFocused();
+    const nomination = card.getByRole("link", { name: /Nominado en Awwwards/ });
+    await expect(nomination).toBeInViewport();
+    await nomination.click({ trial: true });
   });
 
   test("ignores malformed hash fragments without runtime errors", async ({
@@ -971,8 +984,7 @@ test.describe("Joe Simo personal site", () => {
     await expect(
       page.locator('#work .joe-github-card[data-visibility="private"]'),
     ).toHaveCount(0);
-    await expect(page.locator("#work .joe-product-card")).toHaveCount(4);
-    await expectHomeCaseStudyLinks(page.locator("#work"));
+    await expectHomeWorkLinks(page.locator("#work"));
     await expect(
       page.locator('#work .joe-case-study-link[href="/work/sim0"]'),
     ).toBeVisible();

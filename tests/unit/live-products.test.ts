@@ -15,6 +15,7 @@ describe("live product links", () => {
     expect(hrefs.get("flaregit")).toBe("https://flaregit.com");
     expect(hrefs.get("a0")).toBe("https://a0lang.com");
     expect(hrefs.get("goblins-os")).toBe("https://goblinsos.com");
+    expect(hrefs.get("kind-helps")).toBe("https://kindhelps.com");
 
     for (const product of standaloneLiveProducts) {
       expect(product.link.kind).toBe("primary");

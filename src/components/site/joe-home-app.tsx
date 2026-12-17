@@ -475,13 +475,65 @@ function GitHubSection({
     slug,
     link,
     summary,
-  }: {
-    slug: string;
-    link: SiteAction | undefined;
-    summary: string;
-  }) => {
+    summaryEs,
+    awwwardsNomination,
+  }: Omit<StandaloneProduct, "link"> & { link: SiteAction | undefined }) => {
     if (!link) {
       return null;
+    }
+
+    const title = actionTitle(link.label);
+    const content = (
+      <>
+        <span className="joe-product-card-mark">
+          <SiteIcon aria-hidden iconKey="appWindow" />
+        </span>
+        <div className="joe-product-card-copy">
+          <h3>
+            {awwwardsNomination ? (
+              <a
+                className="joe-product-title-link"
+                href={link.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {title} <ExternalCue show />
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+          <p>{summaryEs ? <T en={summary} es={summaryEs} /> : summary}</p>
+        </div>
+        <span className="joe-product-card-meta">
+          {domainLabel(link.href)}
+          {awwwardsNomination ? (
+            <a
+              className="joe-product-nomination"
+              href={awwwardsNomination}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <T en="Awwwards Nominee" es="Nominado en Awwwards" />{" "}
+              <ExternalCue show />
+            </a>
+          ) : null}
+        </span>
+        <ArrowRight aria-hidden className="joe-product-card-icon" />
+      </>
+    );
+
+    if (awwwardsNomination) {
+      return (
+        <article
+          className="joe-product-card"
+          data-product-slug={slug}
+          id={slug}
+          key={slug}
+        >
+          {content}
+        </article>
+      );
     }
 
     return (
@@ -494,15 +546,7 @@ function GitHubSection({
         rel="noreferrer"
         target="_blank"
       >
-        <span className="joe-product-card-mark">
-          <SiteIcon aria-hidden iconKey="appWindow" />
-        </span>
-        <div className="joe-product-card-copy">
-          <h3>{actionTitle(link.label)}</h3>
-          <p>{summary}</p>
-        </div>
-        <span className="joe-product-card-meta">{domainLabel(link.href)}</span>
-        <ArrowRight aria-hidden className="joe-product-card-icon" />
+        {content}
         <ExternalCue show={link.external} />
       </a>
     );

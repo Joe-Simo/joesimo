@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 import {
   blockHeavyMedia,
   collectConsoleProblems,
-  expectHomeCaseStudyLinks,
   expectHomeDestinationSection,
+  expectHomeWorkLinks,
   expectInteractiveTextFits,
   expectNoHorizontalOverflow,
   expectPageHealthy,
@@ -72,8 +72,7 @@ test.describe("Joe Simo mobile homepage navigation", () => {
     await expect(
       workSection.locator('.joe-github-card[data-visibility="private"]'),
     ).toHaveCount(0);
-    await expect(workSection.locator(".joe-product-card")).toHaveCount(4);
-    await expectHomeCaseStudyLinks(workSection);
+    await expectHomeWorkLinks(workSection);
     await expect(
       workSection.locator('.joe-case-study-link[href="/work/garden0"]'),
     ).toBeVisible();
