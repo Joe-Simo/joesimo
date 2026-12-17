@@ -123,10 +123,10 @@ export async function expectHomeWorkLinks(section: Locator) {
   );
   const kindHelps = section.locator('[data-product-slug="kind-helps"]');
   await expect(
-    kindHelps.getByRole("link", { name: /Kind Helps/ }),
+    kindHelps.getByRole("link", { name: "Kind Helps opens in a new tab", exact: true }),
   ).toHaveAttribute("href", "https://kindhelps.com");
   await expect(
-    kindHelps.getByRole("link", { name: /Awwwards Nominee/ }),
+    kindHelps.getByRole("link", { name: "Kind Helps, Awwwards Nominee opens in a new tab", exact: true }),
   ).toHaveAttribute("href", "https://www.awwwards.com/sites/kind-helps");
   await expect(
     section.locator('.joe-case-study-link[href^="/work/"]'),

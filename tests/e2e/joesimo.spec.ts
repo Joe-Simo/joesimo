@@ -831,7 +831,7 @@ test.describe("Joe Simo personal site", () => {
     await page.goto("/?lang=es#kind-helps");
     const card = page.locator("#kind-helps");
     await expect(card.getByRole("heading")).toBeFocused();
-    const nomination = card.getByRole("link", { name: /Nominado en Awwwards/ });
+    const nomination = card.getByRole("link", { name: /Kind Helps, Nominado en Awwwards/ });
     await expect(nomination).toBeInViewport();
     await nomination.click({ trial: true });
   });

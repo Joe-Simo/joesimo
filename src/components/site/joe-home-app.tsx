@@ -514,6 +514,7 @@ function GitHubSection({
               rel="noreferrer"
               target="_blank"
             >
+              <span className="sr-only">{title}, </span>
               <T en="Awwwards Nominee" es="Nominado en Awwwards" />{" "}
               <ExternalCue show />
             </a>

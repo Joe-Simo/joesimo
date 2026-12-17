@@ -4654,7 +4654,7 @@ header nav a[aria-current="location"]::after {
 .joe-page-grid .joe-github-card:hover,
 .joe-page-grid .joe-github-card:focus-visible,
 .joe-page-grid .joe-product-card:hover,
-.joe-page-grid .joe-product-card:focus-visible {
+.joe-page-grid .joe-product-card:focus-within {
   background:
     radial-gradient(
       circle at var(--surface-x, 50%) var(--surface-y, 0%),
@@ -4848,6 +4848,11 @@ header nav a[aria-current="location"]::after {
   text-transform: uppercase;
 }
 
+/* Keep the nomination above the product link that covers the rest of this card. */
+article.joe-product-card {
+  isolation: isolate;
+}
+
 .joe-product-title-link::after {
   content: "";
   inset: 0;
@@ -4873,6 +4878,7 @@ header nav a[aria-current="location"]::after {
   text-decoration-color: var(--joe-line-strong);
   text-transform: none;
   text-underline-offset: 3px;
+  z-index: 1;
 }
 
 .joe-product-nomination:is(:hover, :focus-visible) {
@@ -4888,8 +4894,8 @@ header nav a[aria-current="location"]::after {
 
 .joe-page-grid .joe-github-card:hover .joe-github-card-icon,
 .joe-page-grid .joe-github-card:focus-visible .joe-github-card-icon,
-.joe-page-grid .joe-product-card:hover .joe-product-card-icon,
-.joe-page-grid .joe-product-card:focus-visible .joe-product-card-icon {
+.joe-page-grid a.joe-product-card:is(:hover, :focus-visible) .joe-product-card-icon,
+.joe-page-grid .joe-product-card:has(.joe-product-title-link:is(:hover, :focus-visible)) .joe-product-card-icon {
   transform: translateX(2px);
 }
 
