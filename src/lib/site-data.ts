@@ -790,7 +790,7 @@ export const hubStores: readonly StandaloneProduct[] = [
 export const nordVpnAffiliateLink: SiteAction = {
   id: "get-nordvpn",
   label: "Get NordVPN",
-  href: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=163270&url_id=902",
+  href: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=163270&url_id=902&aff_sub=hub",
   external: true,
   ariaLabel: "Get NordVPN in a new tab",
   kind: "primary",
