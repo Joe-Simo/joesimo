@@ -5378,3 +5378,63 @@ article.joe-product-card {
     -webkit-line-clamp: 2;
   }
 }
+
+/* Hub reflow: keep all text readable on narrow screens and at large text sizes.
+   Words break only when one cannot fit on a line by itself. */
+.joe-page-grid .joe-hub :is(h2, h3, p, .joe-product-card-meta, .joe-vpn-button) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.joe-page-grid .joe-hub .joe-product-card-copy p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: none;
+}
+
+.joe-page-grid .joe-hub .joe-vpn-button {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .joe-page-grid .joe-hub .joe-section-head h2 {
+    font-size: clamp(1.25rem, 8.5vw, 2.1rem);
+    max-width: 100%;
+  }
+}
+
+/* Large text on a narrow screen: stack each card so the copy gets the full width. */
+.joe-page-grid > .joe-hub {
+  container: hub / inline-size;
+}
+
+@container hub (max-width: 46rem) {
+  .joe-page-grid .joe-hub .joe-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .joe-page-grid .joe-hub .joe-product-grid > * {
+    grid-column: 1 / -1;
+  }
+}
+
+@container hub (max-width: 18rem) {
+  .joe-page-grid .joe-hub .joe-product-card {
+    grid-template-areas:
+      "mark icon"
+      "copy copy"
+      "meta meta";
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 16px;
+  }
+
+  .joe-page-grid .joe-hub :is(.joe-vpn-card, .joe-vpn-button) {
+    padding-inline: 16px;
+  }
+
+  .joe-page-grid .joe-hub :is(h2, h3, p) {
+    hyphens: auto;
+  }
+}
