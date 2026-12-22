@@ -826,9 +826,10 @@ describe("Joe Simo site data", () => {
       expect(urls).toContain(`https://joesimo.com/work/${project.slug}`);
     }
 
-    // home + /blog + /work index + every post and case study
+    // home + /blog + /work + /study-guides indexes + every post and case study
     expect(urls).toContain("https://joesimo.com/work");
-    expect(urls).toHaveLength(projectCaseStudiesPublic.length + blogPosts.length + 3);
+    expect(urls).toHaveLength(projectCaseStudiesPublic.length + blogPosts.length + 4);
+    expect(urls).toContain("https://joesimo.com/study-guides");
   });
 
   test("lookup helper returns only real work slugs", () => {

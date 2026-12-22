@@ -1,0 +1,55 @@
+import { describe, expect, test } from "bun:test";
+
+import { buildStudyPlan, studyGuides } from "../../src/lib/study-guides";
+
+const [ham, epa] = studyGuides;
+
+describe("study planner", () => {
+  test("links the two paperbacks without tracking parameters", () => {
+    expect(studyGuides.map((guide) => guide.amazonHref)).toEqual([
+      "https://www.amazon.com/dp/B0HPHRNTKK",
+      "https://www.amazon.com/dp/B0HQY81J3G",
+    ]);
+  });
+
+  test("keeps every chapter and chosen exam exactly once for any length", () => {
+    for (const guide of studyGuides) {
+      for (let sessions = 1; sessions <= 30; sessions += 1) {
+        const plan = buildStudyPlan({
+          guide,
+          sessions,
+          parts: ["core", "type1", "type2", "type3"],
+          revisit: [2, 1],
+        });
+        const tasks = plan.flat();
+
+        expect(plan).toHaveLength(sessions);
+        expect(plan.every((session) => session.length > 0)).toBe(true);
+        expect(tasks.filter((task) => task.kind === "chapter")).toHaveLength(
+          guide.chapters,
+        );
+        expect(tasks.filter((task) => task.kind === "exam")).toHaveLength(
+          guide.practiceExams.length,
+        );
+        expect(tasks.filter((task) => task.kind === "revisit")).toHaveLength(2);
+      }
+    }
+  });
+
+  test("includes only the chosen EPA exam parts", () => {
+    const plan = buildStudyPlan({
+      guide: epa,
+      sessions: 10,
+      parts: ["core", "type2"],
+      revisit: [],
+    });
+    const labels = plan
+      .flat()
+      .flatMap((task) => (task.kind === "exam" ? [task.label] : []));
+
+    expect(labels).toEqual(["Core 1", "Core 2", "Type II 1", "Type II 2"]);
+    expect([ham.chapters, epa.chapters, epa.practiceExams.length]).toEqual([
+      16, 11, 8,
+    ]);
+  });
+});

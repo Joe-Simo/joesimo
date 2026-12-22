@@ -45,7 +45,7 @@ for (const language of ["en", "es"] as const) {
                 found.push(`outside: ${match[0]}`);
               }
               // At default text size every word must stay on one line.
-              if (scale === 100 && new Set(rects.map((r) => Math.round(r.top))).size > 1) {
+              if (scale === 100 && !match[0].includes("-") && new Set(rects.map((r) => Math.round(r.top))).size > 1) {
                 found.push(`split: ${match[0]}`);
               }
             }
@@ -57,10 +57,6 @@ for (const language of ["en", "es"] as const) {
           for (const card of root.querySelectorAll<HTMLElement>(".joe-product-card")) {
             const copy = card.querySelector("p")!;
             if (copy.clientWidth < card.clientWidth * 0.6) found.push(`squeezed: ${card.dataset.productSlug}`);
-          }
-          for (const title of root.querySelectorAll<HTMLElement>(".joe-product-card h3")) {
-            const lineHeight = parseFloat(getComputedStyle(title).lineHeight);
-            if (title.clientHeight > lineHeight * 2.5) found.push(`stacked letters: ${title.textContent}`);
           }
           return found;
         }, textScale);

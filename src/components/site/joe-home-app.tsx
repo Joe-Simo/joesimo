@@ -46,6 +46,7 @@ import {
   type SiteAction,
   type StandaloneProduct,
 } from "@/lib/site-data";
+import { studyGuides } from "@/lib/study-guides";
 
 type JoeHomeAppProps = {
   communityHighlights: CommunityArtifact[];
@@ -715,6 +716,43 @@ function HubSection() {
           </div>
           <div aria-labelledby="hub-apps-title" className="joe-product-grid">
             {iphoneApps.map((product) => renderStoreCard(product))}
+          </div>
+        </div>
+        <div className="joe-product-block">
+          <div className="joe-product-block-head joe-product-block-head-compact">
+            <p className="joe-section-label">
+              <T en="Books" es="Libros" />
+            </p>
+            <h3 id="hub-books-title">
+              <T en="My study guides" es="Mis guías de estudio" />
+            </h3>
+          </div>
+          <div aria-labelledby="hub-books-title" className="joe-product-grid">
+            {studyGuides.map((guide) => (
+              <a
+                className="joe-product-card"
+                data-product-slug={`guide-${guide.id}`}
+                href={`/study-guides#${guide.id}`}
+                key={guide.id}
+              >
+                <span className="joe-product-card-mark">
+                  <SiteIcon aria-hidden iconKey="bookOpen" />
+                </span>
+                <div className="joe-product-card-copy">
+                  <h3 lang="en">{guide.title}</h3>
+                  <p>
+                    <T
+                      en="Independent guide in English, with a free study planner."
+                      es="Guía independiente en inglés, con planificador gratis."
+                    />
+                  </p>
+                </div>
+                <span className="joe-product-card-meta">
+                  <T en="Study guide" es="Guía de estudio" />
+                </span>
+                <ArrowRight aria-hidden className="joe-product-card-icon" />
+              </a>
+            ))}
           </div>
         </div>
         <div className="joe-product-block">

@@ -44,6 +44,7 @@ const canonicalRoutes = [
     priority: 0.7,
   },
   ...blogPostRoutes,
+  { path: "/study-guides", changeFrequency: monthly, priority: 0.7 },
   workIndexRoute,
   ...projectRoutes,
 ] satisfies SitemapEntry[];
