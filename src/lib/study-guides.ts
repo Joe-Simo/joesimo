@@ -3,6 +3,9 @@ export type ExamPart = "core" | "type1" | "type2" | "type3";
 export type StudyGuide = {
   id: "ham" | "epa";
   title: string;
+  /** Visible names for the Amazon links: the English paperback of one guide. */
+  paperback: { en: string; es: string };
+  notice?: { en: string; es: string };
   isbn: string;
   amazonHref: string;
   chapters: number;
@@ -16,6 +19,10 @@ export const studyGuides: readonly StudyGuide[] = [
   {
     id: "ham",
     title: "Pass the Technician Ham Radio Exam 2026-2030",
+    paperback: {
+      en: "Ham paperback on Amazon",
+      es: "Libro Ham en inglés en Amazon",
+    },
     isbn: "9798165344961",
     amazonHref: "https://www.amazon.com/dp/B0HPHRNTKK",
     chapters: 16,
@@ -34,6 +41,14 @@ export const studyGuides: readonly StudyGuide[] = [
   {
     id: "epa",
     title: "EPA 608 Certification Study Guide and Practice Tests 2026-2027",
+    paperback: {
+      en: "EPA 608 paperback on Amazon",
+      es: "Libro EPA 608 en inglés en Amazon",
+    },
+    notice: {
+      en: "This book does not claim to cover every recent exam change. Ask your testing provider which exam version you will take and compare its topics with the book.",
+      es: "Este libro no pretende cubrir todos los cambios recientes del examen. Pregunta a tu proveedor del examen qué versión vas a tomar y compara sus temas con el libro.",
+    },
     isbn: "9798141016844",
     amazonHref: "https://www.amazon.com/dp/B0HQY81J3G",
     chapters: 11,

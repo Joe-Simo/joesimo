@@ -48,6 +48,46 @@ test.describe("study guides page", () => {
   });
 
   for (const language of ["en", "es"] as const) {
+    test(`names each paperback link and follows the chosen guide (${language})`, async ({
+      page,
+    }) => {
+      test.setTimeout(180_000);
+      await page.goto(`/study-guides?lang=${language}`);
+      await expect(page.locator("#planner-title")).toHaveText(
+        language === "es" ? "Plan de estudio" : "Study planner",
+      );
+      const link = page.locator(".study-plan-paperback");
+      const [ham, epa] = studyGuides;
+
+      for (const guide of studyGuides) {
+        // The browser may put a space before the screen-reader-only title.
+        const name = new RegExp(`^${guide.paperback[language]} ?: ${guide.title}$`);
+        const card = page.locator(`article#${guide.id} .study-buy`);
+        await expect(card).toHaveAccessibleName(name);
+        await expect(card).toHaveAttribute("href", guide.amazonHref);
+      }
+      await expect(page.locator("#epa-notice")).toBeVisible();
+      await expect(page.locator("article#ham .study-notice")).toHaveCount(0);
+
+      // Both directions: Ham, then EPA, then Ham again.
+      for (const guide of [ham, epa, ham]) {
+        await page.getByRole("radio", { name: guide.title }).check();
+        await expect(link).toHaveAttribute("href", guide.amazonHref);
+        await expect(link).toHaveAccessibleName(
+          new RegExp(`^${guide.paperback[language]} ?: ${guide.title}$`),
+        );
+      }
+      await page.getByRole("button", { name: /print|imprimir/i }).focus();
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+
+      await page.emulateMedia({ media: "print" });
+      await expect(link).toBeHidden();
+      await expect(page.locator(".study-plan ol")).toBeVisible();
+    });
+  }
+
+  for (const language of ["en", "es"] as const) {
     test(`fits narrow and wide screens (${language})`, async ({ page }) => {
       test.setTimeout(180_000);
       await page.goto(`/study-guides?lang=${language}`);
@@ -81,6 +121,10 @@ test.describe("study guides without scripts", () => {
   test("keeps the text, sample plan and Amazon links", async ({ page }) => {
     await page.goto("/study-guides");
     await expect(page.locator(".study-buy")).toHaveCount(2);
+    await expect(page.locator(".study-plan-paperback")).toHaveAttribute(
+      "href",
+      studyGuides[0].amazonHref,
+    );
     await expect(page.locator(".study-plan li")).toHaveCount(10);
     await expect(page.getByRole("button", { name: "Print this plan" })).toBeDisabled();
   });

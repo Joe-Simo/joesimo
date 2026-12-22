@@ -216,9 +216,23 @@ export function StudyPlanner() {
             </li>
           ))}
         </ol>
-        <button disabled={!ready} onClick={() => window.print()} type="button">
-          {t("Print this plan", "Imprimir este plan")}
-        </button>
+        <div className="study-plan-actions">
+          <button
+            disabled={!ready}
+            onClick={() => window.print()}
+            type="button"
+          >
+            {t("Print this plan", "Imprimir este plan")}
+          </button>
+          <a
+            aria-describedby={guide.notice ? `${guide.id}-notice` : undefined}
+            className="study-source study-plan-paperback"
+            href={guide.amazonHref}
+          >
+            {t(guide.paperback.en, guide.paperback.es)}
+            <span className="sr-only">: {guide.title}</span>
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -8,9 +8,9 @@ import { studyGuides } from "@/lib/study-guides";
 
 import { StudyPlanner } from "./study-planner";
 
-const title = "Ham Technician and EPA 608 study guides and planner";
+const title = "Technician ham and EPA 608 study guides, printable planner";
 const description =
-  "Two independent English study guides by Joe Simo, with a free printable study planner for the Technician ham radio and EPA 608 paperbacks.";
+  "Technician ham radio and EPA 608 exam study: a free printable study planner and two independent English paperback guides by Joe Simo.";
 
 export const metadata: Metadata = {
   title,
@@ -54,8 +54,8 @@ export default function StudyGuidesPage() {
             </h1>
             <p>
               <T
-                en="Two independent study guides written in English by Joe Simo, plus a planner to split either one into study sessions."
-                es="Dos guías de estudio independientes, escritas en inglés por Joe Simo, y un planificador para dividir cualquiera de ellas en sesiones."
+                en="Plan your Technician ham radio or EPA 608 exam study and print the plan. It follows two independent guides written in English by Joe Simo."
+                es="Planifica tu estudio para el examen Technician de radioaficionado o el EPA 608 e imprime el plan. Sigue dos guías independientes escritas en inglés por Joe Simo."
               />
             </p>
           </header>
@@ -72,18 +72,26 @@ export default function StudyGuidesPage() {
                   {" · ISBN "}
                   {guide.isbn}
                 </p>
-                <a className="study-buy" href={guide.amazonHref}>
-                  <T
-                    en="View paperback on Amazon"
-                    es="Ver el libro en Amazon"
-                  />
-                  <span className="sr-only">: {guide.title}</span>
-                </a>
-                <p>
+                {guide.notice ? (
+                  <p className="study-notice" id={`${guide.id}-notice`}>
+                    <T en={guide.notice.en} es={guide.notice.es} />
+                  </p>
+                ) : null}
+                <div className="study-actions">
+                  <a
+                    aria-describedby={
+                      guide.notice ? `${guide.id}-notice` : undefined
+                    }
+                    className="study-buy"
+                    href={guide.amazonHref}
+                  >
+                    <T en={guide.paperback.en} es={guide.paperback.es} />
+                    <span className="sr-only">: {guide.title}</span>
+                  </a>
                   <a className="study-source" href={guide.topics.href}>
                     <T en={guide.topics.en} es={guide.topics.es} />
                   </a>
-                </p>
+                </div>
               </article>
             ))}
           </div>
