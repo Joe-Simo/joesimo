@@ -684,6 +684,8 @@ export type StandaloneProduct = {
   summaryEs?: string;
   link: SiteAction;
   awwwardsNomination?: string;
+  // A second link on the card, for trying something before visiting the store.
+  previewLink?: { href: string; en: string; es: string };
 };
 
 // Live products without a case study yet. They render in the same
@@ -852,6 +854,11 @@ export const hubStores: readonly StandaloneProduct[] = [
       external: true,
       ariaLabel: "Open the joesimo Gumroad store in a new tab",
       kind: "primary",
+    },
+    previewLink: {
+      href: "https://linework-meridian.pages.dev/",
+      en: "Preview the Meridian Next.js template",
+      es: "Ver la plantilla Meridian de Next.js",
     },
   },
 ];

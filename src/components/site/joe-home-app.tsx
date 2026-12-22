@@ -650,38 +650,78 @@ function GitHubSection({
 }
 
 function HubSection() {
-  const renderStoreCard = (product: StandaloneProduct) => (
-    <a
-      aria-label={
-        product.link.ariaLabel ?? `${product.link.label} in a new tab`
-      }
-      className="joe-product-card"
-      data-product-slug={product.slug}
-      href={product.link.href}
-      key={product.slug}
-      rel="noreferrer"
-      target="_blank"
-    >
-      <span className="joe-product-card-mark">
-        <SiteIcon aria-hidden iconKey="appWindow" />
-      </span>
-      <div className="joe-product-card-copy">
-        <h3>{actionTitle(product.link.label)}</h3>
-        <p>
-          {product.summaryEs ? (
-            <T en={product.summary} es={product.summaryEs} />
-          ) : (
-            product.summary
-          )}
-        </p>
-      </div>
-      <span className="joe-product-card-meta">
-        {domainLabel(product.link.href)}
-      </span>
-      <ArrowRight aria-hidden className="joe-product-card-icon" />
-      <ExternalCue show={product.link.external} />
-    </a>
-  );
+  const renderStoreCard = ({
+    slug,
+    link,
+    summary,
+    summaryEs,
+    previewLink,
+  }: StandaloneProduct) => {
+    const title = actionTitle(link.label);
+    const content = (
+      <>
+        <span className="joe-product-card-mark">
+          <SiteIcon aria-hidden iconKey="appWindow" />
+        </span>
+        <div className="joe-product-card-copy">
+          <h3>
+            {previewLink ? (
+              <a
+                className="joe-product-title-link"
+                href={link.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {title} <ExternalCue show />
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+          <p>{summaryEs ? <T en={summary} es={summaryEs} /> : summary}</p>
+        </div>
+        <span className="joe-product-card-meta">
+          {domainLabel(link.href)}
+          {previewLink ? (
+            <a
+              className="joe-product-nomination"
+              href={previewLink.href}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <T en={previewLink.en} es={previewLink.es} />{" "}
+              <ExternalCue show />
+            </a>
+          ) : null}
+        </span>
+        <ArrowRight aria-hidden className="joe-product-card-icon" />
+      </>
+    );
+
+    // Two links cannot nest, so a card with a second link is not one big anchor.
+    if (previewLink) {
+      return (
+        <article className="joe-product-card" data-product-slug={slug} key={slug}>
+          {content}
+        </article>
+      );
+    }
+
+    return (
+      <a
+        aria-label={link.ariaLabel ?? `${link.label} in a new tab`}
+        className="joe-product-card"
+        data-product-slug={slug}
+        href={link.href}
+        key={slug}
+        rel="noreferrer"
+        target="_blank"
+      >
+        {content}
+        <ExternalCue show={link.external} />
+      </a>
+    );
+  };
 
   return (
     <section

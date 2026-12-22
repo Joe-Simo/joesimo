@@ -28,6 +28,16 @@ for (const language of ["en", "es"] as const) {
         await expect(hub.locator(`a[href="${app.link.href}"]`)).toBeVisible();
       }
 
+      const store = hub.locator('[data-product-slug="gumroad-store"]');
+      await expect(store.locator("a")).toHaveCount(2);
+      await expect(store.locator('a[href="https://joesimo.gumroad.com"]')).toBeVisible();
+      await expect(
+        store.locator('a[href="https://linework-meridian.pages.dev/"]'),
+      ).toContainText(
+        language === "es" ? "Ver la plantilla Meridian" : "Preview the Meridian",
+      );
+      await expect(hub.locator("a a")).toHaveCount(0);
+
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
         const problems = await hub.evaluate((root, scale) => {
