@@ -27,6 +27,7 @@ import {
   blogPosts,
   finishedPrivateProductSlugs,
   hubStores,
+  iphoneApps,
   nordVpnAffiliateLink,
   standaloneLiveProducts,
   isHomepageProject,
@@ -665,7 +666,13 @@ function HubSection() {
       </span>
       <div className="joe-product-card-copy">
         <h3>{actionTitle(product.link.label)}</h3>
-        <p>{product.summary}</p>
+        <p>
+          {product.summaryEs ? (
+            <T en={product.summary} es={product.summaryEs} />
+          ) : (
+            product.summary
+          )}
+        </p>
       </div>
       <span className="joe-product-card-meta">
         {domainLabel(product.link.href)}
@@ -692,10 +699,23 @@ function HubSection() {
           </p>
           <h2 id="hub-title" tabIndex={-1}>
             <T
-              en="Stores and recommendations"
-              es="Tiendas y recomendaciones"
+              en="Apps, stores and recommendations"
+              es="Apps, tiendas y recomendaciones"
             />
           </h2>
+        </div>
+        <div className="joe-product-block">
+          <div className="joe-product-block-head joe-product-block-head-compact">
+            <p className="joe-section-label">
+              <T en="Apps" es="Apps" />
+            </p>
+            <h3 id="hub-apps-title">
+              <T en="My iPhone apps" es="Mis apps para iPhone" />
+            </h3>
+          </div>
+          <div aria-labelledby="hub-apps-title" className="joe-product-grid">
+            {iphoneApps.map((product) => renderStoreCard(product))}
+          </div>
         </div>
         <div className="joe-product-block">
           <div className="joe-product-block-head joe-product-block-head-compact">

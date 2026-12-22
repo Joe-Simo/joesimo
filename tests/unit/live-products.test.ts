@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import {
   getProjectCaseStudy,
+  iphoneApps,
   standaloneLiveProducts,
 } from "../../src/lib/site-data";
 
@@ -21,6 +22,18 @@ describe("live product links", () => {
       expect(product.link.kind).toBe("primary");
       expect(product.link.external).toBe(true);
       expect(product.summary.length).toBeGreaterThan(20);
+    }
+  });
+
+  test("iPhone apps link to their product pages in both languages", () => {
+    expect(iphoneApps.map((app) => app.link.href)).toEqual(
+      ["billstub", "rowpad", "hourstub", "tankstub", "kindlynoted"].map(
+        (slug) => `https://joe-simo.github.io/${slug}/`,
+      ),
+    );
+    for (const app of iphoneApps) {
+      expect(app.link.external).toBe(true);
+      expect(app.summaryEs).toBeTruthy();
     }
   });
 

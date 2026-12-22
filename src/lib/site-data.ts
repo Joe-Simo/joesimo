@@ -756,12 +756,82 @@ export const standaloneLiveProducts: readonly StandaloneProduct[] = [
   },
 ];
 
+// iPhone apps with their own product pages, shown first in the homepage hub.
+export const iphoneApps: readonly StandaloneProduct[] = [
+  {
+    slug: "billstub",
+    summary: "Bill reminders. Unlimited bills free; optional Pro.",
+    summaryEs: "Recordatorios de facturas. Gratis; Pro opcional.",
+    link: {
+      id: "open-billstub",
+      label: "Open Billstub",
+      href: "https://joe-simo.github.io/billstub/",
+      external: true,
+      ariaLabel: "Open Billstub in a new tab",
+      kind: "primary",
+    },
+  },
+  {
+    slug: "rowpad",
+    summary: "Knitting row counter. One project free; optional Pro.",
+    summaryEs: "Contador de vueltas. Un proyecto gratis; Pro opcional.",
+    link: {
+      id: "open-rowpad",
+      label: "Open Rowpad",
+      href: "https://joe-simo.github.io/rowpad/",
+      external: true,
+      ariaLabel: "Open Rowpad in a new tab",
+      kind: "primary",
+    },
+  },
+  {
+    slug: "hourstub",
+    summary: "Hours and gross pay. One job free; optional Pro.",
+    summaryEs: "Horas y pago bruto. Un empleo gratis; Pro opcional.",
+    link: {
+      id: "open-hourstub",
+      label: "Open Hourstub",
+      href: "https://joe-simo.github.io/hourstub/",
+      external: true,
+      ariaLabel: "Open Hourstub in a new tab",
+      kind: "primary",
+    },
+  },
+  {
+    slug: "tankstub",
+    summary: "Fuel economy log. One vehicle free; optional Pro.",
+    summaryEs: "Consumo de gasolina. Un auto gratis; Pro opcional.",
+    link: {
+      id: "open-tankstub",
+      label: "Open Tankstub",
+      href: "https://joe-simo.github.io/tankstub/",
+      external: true,
+      ariaLabel: "Open Tankstub in a new tab",
+      kind: "primary",
+    },
+  },
+  {
+    slug: "kindlynoted",
+    summary: "Birthdays and gift ideas. Free; optional Pro.",
+    summaryEs: "Cumpleaños y regalos. Gratis; Pro opcional.",
+    link: {
+      id: "open-kindlynoted",
+      label: "Open Kindly Noted",
+      href: "https://joe-simo.github.io/kindlynoted/",
+      external: true,
+      ariaLabel: "Open Kindly Noted in a new tab",
+      kind: "primary",
+    },
+  },
+];
+
 // Stores Joe runs, shown in the homepage hub section with the same card
 // treatment as the live products above.
 export const hubStores: readonly StandaloneProduct[] = [
   {
     slug: "wagwoven",
-    summary: "Personalized gifts for dog lovers, printed to order.",
+    summary: "Ready-made gifts for dog lovers, printed to order.",
+    summaryEs: "Regalos listos para amantes de los perros, impresos por encargo.",
     link: {
       id: "open-wagwoven",
       label: "Open WagWoven",
@@ -774,6 +844,7 @@ export const hubStores: readonly StandaloneProduct[] = [
   {
     slug: "gumroad-store",
     summary: "Digital templates, planners, and packs from the joesimo store.",
+    summaryEs: "Plantillas, planificadores y paquetes digitales de la tienda joesimo.",
     link: {
       id: "open-gumroad-store",
       label: "Open Gumroad store",
