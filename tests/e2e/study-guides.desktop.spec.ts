@@ -21,6 +21,20 @@ test.describe("study guides page", () => {
     );
   });
 
+  test("is linked from the footer in both languages", async ({ page }) => {
+    for (const path of ["/", "/work", "/blog"]) {
+      for (const [language, name] of [
+        ["en", "Study guides"],
+        ["es", "Guías de estudio"],
+      ]) {
+        await page.goto(`${path}?lang=${language}`);
+        await expect(
+          page.locator("footer").getByRole("link", { exact: true, name }),
+        ).toHaveAttribute("href", "/study-guides");
+      }
+    }
+  });
+
   test("builds a plan by keyboard and prints only the plan", async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto("/study-guides");

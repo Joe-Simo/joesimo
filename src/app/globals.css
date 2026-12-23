@@ -583,6 +583,7 @@
   border-top: 1px solid var(--border);
   color: var(--muted-foreground);
   display: flex;
+  flex-wrap: wrap;
   font-size: 0.875rem;
   gap: 1rem;
   justify-content: space-between;
@@ -629,6 +630,12 @@
   width: 1rem;
 }
 
+.site-footer-links {
+  column-gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .site-footer-home {
   align-items: center;
   border-radius: 6px;
@@ -648,8 +655,10 @@
 
 .site-footer-note {
   color: var(--muted-foreground);
+  flex: 1 1 10rem;
   font-size: 0.8125rem;
   margin: 0;
+  max-width: max-content;
 }
 
 .site-footer-note a {
@@ -770,9 +779,15 @@ header nav a[aria-current="location"]::after {
   .site-footer-shell {
     align-items: flex-start;
     flex-direction: column;
+    flex-wrap: nowrap;
     gap: 0.75rem;
     padding-bottom: 1.5rem;
     padding-top: 1.5rem;
+  }
+
+  .site-footer-note {
+    flex: none;
+    max-width: none;
   }
 
   .site-footer-social {

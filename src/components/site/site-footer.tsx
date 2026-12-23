@@ -4,6 +4,8 @@ import { LocalizedText } from "@/components/site/localized-text";
 import { SiteIcon } from "@/components/site/site-icons";
 import type { SocialChannel } from "@/lib/site-data";
 
+const studyGuidesHref = "/study-guides";
+
 export function SiteFooter({
   homeHref = "#joe",
   socialChannels = [],
@@ -18,12 +20,23 @@ export function SiteFooter({
       aria-label="Contact links"
       className="site-footer-shell"
     >
-      <a
-        href={homeHref}
-        className="site-footer-home"
-      >
-        Joe Simo
-      </a>
+      <div className="site-footer-links">
+        <a
+          href={homeHref}
+          className="site-footer-home"
+        >
+          Joe Simo
+        </a>
+        <a
+          href={studyGuidesHref}
+          className="site-footer-home"
+        >
+          <LocalizedText
+            en="Study guides"
+            es="Guías de estudio"
+          />
+        </a>
+      </div>
       <p className="site-footer-note">
         <LocalizedText
           en="Available for "
