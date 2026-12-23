@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { iphoneApps } from "../../src/lib/site-data";
+import { iphoneApps, nordVpnAffiliateLink } from "../../src/lib/site-data";
 
 const widths = [320, 360, 390, 768, 1024, 1440] as const;
 
@@ -18,7 +18,7 @@ for (const language of ["en", "es"] as const) {
       }
       const hub = page.locator("#hub");
       await expect(hub.locator("h2")).toContainText(
-        language === "es" ? "recomendaciones" : "recommendations",
+        language === "es" ? "Apps, tiendas y enlaces" : "Apps, stores and links",
       );
       await page.evaluate((size) => {
         document.documentElement.style.fontSize = size;
@@ -74,4 +74,51 @@ for (const language of ["en", "es"] as const) {
       }
     });
   }
+}
+
+for (const language of ["en", "es"] as const) {
+  test(`NordVPN card is neutral and disclosed before the link (${language})`, async ({
+    page,
+  }) => {
+    await page.goto(`/?lang=${language}#hub`);
+    const card = page.locator(".joe-vpn-card");
+    const disclosure = card.locator(".joe-vpn-disclosure");
+    const link = card.getByRole("link");
+    const es = language === "es";
+
+    await expect(card.getByRole("heading")).toHaveText("NordVPN");
+    // The card has its own labelled block, apart from the shops Joe runs.
+    const block = page.locator(".joe-product-block").filter({ has: card });
+    await expect(block.locator("#hub-affiliate-title")).toHaveText(
+      es ? "Enlace de afiliado" : "Affiliate link",
+    );
+    await expect(block.locator(".joe-product-card")).toHaveCount(0);
+    await expect(card).toContainText(
+      es
+        ? "Consulta los planes y precios de VPN en el sitio del proveedor."
+        : "Check current VPN plans and prices with the provider.",
+    );
+    await expect(card).not.toContainText(/recom|school|work|escuela|trabajo|ChessLM/i);
+    await expect(disclosure).toBeVisible();
+    await expect(disclosure).toHaveText(
+      es
+        ? "Si compras a través de este enlace de afiliado, puedo ganar una comisión."
+        : "If you buy through this affiliate link, I may earn a commission.",
+    );
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName(
+      es ? /^Visitar NordVPN.*pestaña nueva/ : /^Visit NordVPN.*new tab/,
+    );
+    await expect(link).toHaveAccessibleDescription(await disclosure.innerText());
+    await expect(link).toHaveAttribute("rel", /\bsponsored\b/);
+    await expect(link).toHaveAttribute("href", nordVpnAffiliateLink.href);
+    // Reading order: the disclosure always comes before the link.
+    expect(
+      await disclosure.evaluate(
+        (el) =>
+          el.compareDocumentPosition(document.querySelector(".joe-vpn-button")!) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBeTruthy();
+  });
 }

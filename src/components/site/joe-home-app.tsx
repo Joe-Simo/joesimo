@@ -740,8 +740,8 @@ function HubSection() {
           </p>
           <h2 id="hub-title" tabIndex={-1}>
             <T
-              en="Apps, stores and recommendations"
-              es="Apps, tiendas y recomendaciones"
+              en="Apps, stores and links"
+              es="Apps, tiendas y enlaces"
             />
           </h2>
         </div>
@@ -806,32 +806,42 @@ function HubSection() {
           </div>
           <div aria-labelledby="hub-stores-title" className="joe-product-grid">
             {hubStores.map((product) => renderStoreCard(product))}
+          </div>
+        </div>
+        <div className="joe-product-block">
+          <div className="joe-product-block-head joe-product-block-head-compact">
+            <p className="joe-section-label">
+              <T en="External" es="Externo" />
+            </p>
+            <h3 id="hub-affiliate-title">
+              <T en="Affiliate link" es="Enlace de afiliado" />
+            </h3>
+          </div>
+          <div aria-labelledby="hub-affiliate-title" className="joe-product-grid">
             <article className="joe-vpn-card">
               <div className="joe-vpn-card-copy">
-                <h3>
-                  <T en="Recommended: NordVPN" es="Recomendado: NordVPN" />
-                </h3>
+                <h3>NordVPN</h3>
                 <p>
                   <T
-                    en="The VPN I recommend for playing ChessLM and browsing from anywhere, including school and work networks."
-                    es="La VPN que recomiendo para jugar ChessLM y navegar desde cualquier lugar, incluidas las redes de la escuela y el trabajo."
+                    en="Check current VPN plans and prices with the provider."
+                    es="Consulta los planes y precios de VPN en el sitio del proveedor."
                   />
                 </p>
-                <p className="joe-vpn-disclosure">
+                <p className="joe-vpn-disclosure" id="nordvpn-disclosure">
                   <T
                     en={affiliateDisclosure}
-                    es="Divulgación: este es un enlace de afiliado. Si compras a través de él, puedo ganar una comisión sin costo extra para ti."
+                    es="Si compras a través de este enlace de afiliado, puedo ganar una comisión."
                   />
                 </p>
               </div>
               <a
-                aria-label={nordVpnAffiliateLink.ariaLabel}
+                aria-describedby="nordvpn-disclosure"
                 className="joe-vpn-button"
                 href={nordVpnAffiliateLink.href}
                 rel="noreferrer sponsored"
                 target="_blank"
               >
-                <T en="Get NordVPN" es="Obtener NordVPN" />
+                <T en="Visit NordVPN" es="Visitar NordVPN" />
                 <ArrowRight aria-hidden className="joe-vpn-button-icon" />
                 <ExternalCue show />
               </a>

@@ -863,19 +863,18 @@ export const hubStores: readonly StandaloneProduct[] = [
   },
 ];
 
-// NordVPN affiliate recommendation (affiliate ID 163270). The disclosure
-// copy must stay next to the link wherever it renders.
+// NordVPN affiliate link (affiliate ID 163270). The disclosure copy must stay
+// next to the link wherever it renders.
 export const nordVpnAffiliateLink: SiteAction = {
   id: "get-nordvpn",
-  label: "Get NordVPN",
+  label: "Visit NordVPN",
   href: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=163270&url_id=902&aff_sub=hub",
   external: true,
-  ariaLabel: "Get NordVPN in a new tab",
   kind: "primary",
 };
 
 export const affiliateDisclosure =
-  "Disclosure: this is an affiliate link. If you buy through it, I may earn a commission at no extra cost to you.";
+  "If you buy through this affiliate link, I may earn a commission.";
 
 // sim0.com serves a coming-soon page. Note: the page's particle canvas
 // throws an uncaught IndexSizeError (getImageData on a zero-width canvas) in

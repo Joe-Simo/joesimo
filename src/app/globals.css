@@ -4933,7 +4933,7 @@ article.joe-product-card {
 }
 
 .joe-page-grid .joe-vpn-card-copy .joe-vpn-disclosure {
-  font-size: 0.78rem;
+  color: var(--joe-ink);
 }
 
 .joe-page-grid .joe-vpn-button {
