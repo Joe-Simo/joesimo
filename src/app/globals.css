@@ -5632,6 +5632,11 @@ article.joe-product-card {
   opacity: 0.6;
 }
 
+/* Writing space for the printed plan only. */
+.study-plan li .study-plan-record {
+  display: none;
+}
+
 @media print {
   body:has(.study-plan) :is(header, footer, .study-heading, .study-books, .study-planner-intro, .study-controls, .study-plan-actions) {
     display: none !important;
@@ -5648,6 +5653,28 @@ article.joe-product-card {
 
   .study-plan li {
     break-inside: avoid;
+  }
+
+  .study-plan-note {
+    border-color: #000;
+    break-after: avoid;
+  }
+
+  .study-plan li .study-plan-record {
+    align-items: flex-start;
+    display: flex;
+    flex: 1 1 17rem;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .study-plan-record::after {
+    border-bottom: 1px solid #000;
+    content: "";
+    flex: 1;
+    height: 1.3em;
+    min-width: 6rem;
   }
 }
 

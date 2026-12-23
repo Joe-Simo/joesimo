@@ -208,11 +208,21 @@ export function StudyPlanner() {
             `${plan.length} sesiones, ${guide.chapters} capítulos, ${marked.length} marcados para repasar.`,
           )}
         </p>
+        {guide.planNote ? (
+          <p className="study-notice study-plan-note">
+            {t(guide.planNote.en, guide.planNote.es)}
+          </p>
+        ) : null}
         <ol>
           {plan.map((session, i) => (
             <li key={i}>
               <strong>{t(`Session ${i + 1}`, `Sesión ${i + 1}`)}</strong>
               <span>{session.map(describe).join(" · ")}</span>
+              {session.some((task) => task.kind === "exam") ? (
+                <span className="study-plan-record">
+                  {t("Score or missed topic:", "Puntaje o tema fallado:")}
+                </span>
+              ) : null}
             </li>
           ))}
         </ol>

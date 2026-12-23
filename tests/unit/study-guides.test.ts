@@ -12,6 +12,20 @@ describe("study planner", () => {
     ]);
   });
 
+  test("links the official pool and warns about the EPA exam version", () => {
+    expect(ham.topics.href).toBe(
+      "https://ncvec.org/index.php/2026-2030-technician-question-pool",
+    );
+    expect(ham.notice).toBeUndefined();
+    expect(ham.planNote).toBeUndefined();
+    for (const language of ["en", "es"] as const) {
+      expect(ham.summary[language]).toMatch(/16 .*409 .*4 .*35/);
+      expect(epa.summary[language]).toMatch(/25.*11 .*360 .*8/);
+      expect(epa.notice?.[language]).toBeTruthy();
+      expect(epa.planNote?.[language]).toBeTruthy();
+    }
+  });
+
   test("keeps every chapter and chosen exam exactly once for any length", () => {
     for (const guide of studyGuides) {
       for (let sessions = 1; sessions <= 30; sessions += 1) {

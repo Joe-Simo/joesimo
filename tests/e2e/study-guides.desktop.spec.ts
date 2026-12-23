@@ -85,6 +85,41 @@ test.describe("study guides page", () => {
       await expect(link).toBeHidden();
       await expect(page.locator(".study-plan ol")).toBeVisible();
     });
+
+    test(`prints the exam version note and writing space (${language})`, async ({
+      page,
+    }) => {
+      await page.goto(`/study-guides?lang=${language}`);
+      await expect(page.locator("#planner-title")).toHaveText(
+        language === "es" ? "Plan de estudio" : "Study planner",
+      );
+      const [ham, epa] = studyGuides;
+      const note = page.locator(".study-plan-note");
+      const records = page.locator(".study-plan-record");
+
+      for (const guide of [ham, epa, ham]) {
+        await page.emulateMedia({ media: "screen" });
+        await page.getByRole("radio", { name: guide.title }).check();
+        await expect(page.locator(".study-plan li")).toHaveCount(10);
+        await expect(records.first()).toBeHidden();
+        await expect(note).toHaveCount(guide.planNote ? 1 : 0);
+
+        await page.emulateMedia({ media: "print" });
+        if (guide.planNote) {
+          await expect(note).toBeVisible();
+          await expect(note).toHaveText(guide.planNote[language]);
+          await expect(page.locator(".study-plan-note + ol")).toBeVisible();
+        }
+        // Only sessions with a practice exam get a line to write on.
+        const exams = page
+          .locator(".study-plan li")
+          .filter({ hasText: language === "es" ? "Examen de práctica" : "Practice exam" });
+        await expect(records).toHaveCount(await exams.count());
+        for (const record of await records.all()) {
+          await expect(record).toBeVisible();
+        }
+      }
+    });
   }
 
   for (const language of ["en", "es"] as const) {

@@ -6,6 +6,8 @@ export type StudyGuide = {
   /** Visible names for the Amazon links: the English paperback of one guide. */
   paperback: { en: string; es: string };
   notice?: { en: string; es: string };
+  /** Short reminder shown and printed above the first session. */
+  planNote?: { en: string; es: string };
   isbn: string;
   amazonHref: string;
   chapters: number;
@@ -29,13 +31,13 @@ export const studyGuides: readonly StudyGuide[] = [
     practiceExams: [1, 2, 3, 4].map((n) => ({ label: `${n}` })),
     questionsPerExam: 35,
     summary: {
-      en: "16 chapters, each with a summary, 409 explained pool questions and 4 untimed 35-question practice exams.",
-      es: "16 capítulos, cada uno con un resumen, 409 preguntas del banco explicadas y 4 exámenes de práctica de 35 preguntas sin límite de tiempo.",
+      en: "The official question pool is free. This book helps you learn it: 16 short chapter summaries, explanations for 409 pool questions and 4 untimed 35-question practice exams.",
+      es: "El banco oficial de preguntas es gratuito. Este libro te ayuda a aprenderlo: 16 resúmenes breves de capítulo, explicaciones de 409 preguntas del banco y 4 exámenes de práctica de 35 preguntas sin límite de tiempo.",
     },
     topics: {
-      href: "https://www.arrl.org/news/view/new-technician-class-question-pool-released-effective-july-1-2026",
-      en: "ARRL: Technician question pool effective July 1, 2026",
-      es: "ARRL: banco de preguntas Technician vigente desde el 1 de julio de 2026",
+      href: "https://ncvec.org/index.php/2026-2030-technician-question-pool",
+      en: "NCVEC: official free question pool, 2026-2030",
+      es: "NCVEC: banco oficial y gratuito de preguntas, 2026-2030 (en inglés)",
     },
   },
   {
@@ -46,8 +48,12 @@ export const studyGuides: readonly StudyGuide[] = [
       es: "Libro EPA 608 en inglés en Amazon",
     },
     notice: {
-      en: "This book does not claim to cover every recent exam change. Ask your testing provider which exam version you will take and compare its topics with the book.",
-      es: "Este libro no pretende cubrir todos los cambios recientes del examen. Pregunta a tu proveedor del examen qué versión vas a tomar y compara sus temas con el libro.",
+      en: "Before you buy, check which exam version your testing provider uses. Compare its topics with this guide. Coverage of the updated question bank hasn’t been verified.",
+      es: "Antes de comprar, consulta qué versión del examen usa tu proveedor. Compara sus temas con esta guía. No se ha verificado si cubre el banco de preguntas actualizado.",
+    },
+    planNote: {
+      en: "Before Session 1: confirm your exam version with your testing provider and compare its topics with this guide.",
+      es: "Antes de la sesión 1: confirma la versión del examen con tu proveedor y compara sus temas con esta guía.",
     },
     isbn: "9798141016844",
     amazonHref: "https://www.amazon.com/dp/B0HQY81J3G",
@@ -64,8 +70,8 @@ export const studyGuides: readonly StudyGuide[] = [
     ),
     questionsPerExam: 25,
     summary: {
-      en: "11 chapters, 8 practice exams of 25 questions (two each for Core, Type I, Type II and Type III) and 360 explained questions in total, practice exams included.",
-      es: "11 capítulos, 8 exámenes de práctica de 25 preguntas (dos de Core, Type I, Type II y Type III) y 360 preguntas explicadas en total, incluidos los exámenes de práctica.",
+      en: "Study one section at a time, then check yourself with two 25-question practice exams each for Core, Type I, Type II and Type III. 11 chapters and 360 explained questions in total, including the 8 practice exams.",
+      es: "Estudia una sección a la vez y ponte a prueba con dos exámenes de práctica de 25 preguntas para cada una: Core, Type I, Type II y Type III. 11 capítulos y 360 preguntas explicadas en total, incluidos los 8 exámenes de práctica.",
     },
     topics: {
       href: "https://www.epa.gov/section608/test-topics",
