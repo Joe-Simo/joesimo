@@ -5559,6 +5559,27 @@ article.joe-product-card {
   text-underline-offset: 0.2em;
 }
 
+.study-formats {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  gap: 0 1rem;
+  line-height: 1.5;
+}
+
+.study-toc summary {
+  cursor: pointer;
+  padding-block: 0.6rem;
+}
+
+.study-toc ol {
+  line-height: 1.6;
+  list-style: decimal;
+  margin: 0;
+  padding-inline-start: 1.75rem;
+}
+
 .study-lookup {
   align-items: start;
   border: 1px solid var(--border);
@@ -5681,6 +5702,11 @@ article.joe-product-card {
 
 .study-chapters label {
   min-width: 3.5rem;
+}
+
+.study-controls .study-chapters-named {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }
 
 .study-plan {

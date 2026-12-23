@@ -2,18 +2,60 @@ import { describe, expect, test } from "bun:test";
 
 import { buildStudyPlan, studyGuides } from "../../src/lib/study-guides";
 
-const [ham, epa] = studyGuides;
+const [ham, epa, pharmacy] = studyGuides;
 
 describe("study planner", () => {
-  test("links the two paperbacks without tracking parameters", () => {
+  test("links the three paperbacks and other formats without tracking parameters", () => {
     expect(studyGuides.map((guide) => guide.amazonHref)).toEqual([
       "https://www.amazon.com/dp/B0HPHRNTKK",
       "https://www.amazon.com/dp/B0HQY81J3G",
+      "https://www.amazon.com/dp/B0HQXM1BM8",
+    ]);
+    expect(pharmacy.formats?.map((format) => [format.en, format.href])).toEqual([
+      ["Kindle e-book", "https://www.amazon.com/dp/B0HQ1RZVNF"],
+      ["Hardcover", "https://www.amazon.com/dp/B0HRV9M72M"],
     ]);
   });
 
+  test("adds up the pharmacy problems and claims nothing about an exam", () => {
+    expect(pharmacy.chapterNames).toHaveLength(pharmacy.chapters);
+    expect(new Set(pharmacy.chapterNames).size).toBe(12);
+    // 735 in the book: pretest, 543 in the chapters, mixed problems, practice tests.
+    expect(
+      pharmacy.pretest! +
+        543 +
+        pharmacy.mixedProblems! +
+        pharmacy.practiceExams.length * pharmacy.questionsPerExam,
+    ).toBe(735);
+    for (const language of ["en", "es"] as const) {
+      expect(pharmacy.summary[language]).toMatch(/735 .*12.*12 .*30 .*50/);
+      expect(pharmacy.summary[language]).not.toMatch(/PTC|ExCPT|certif|guarant|garant/i);
+      expect(pharmacy.planNote?.[language]).toBeTruthy();
+    }
+    expect(pharmacy.notice?.en).toMatch(/no claim about any certification exam.*not guidance for real patients/);
+    expect(pharmacy.notice?.es).toMatch(/no afirma nada sobre ningún examen de certificación.*pacientes/);
+    expect(pharmacy.topics).toBeUndefined();
+  });
+
+  test("starts the pharmacy plan with the pretest and mixes before the practice tests", () => {
+    for (const sessions of [1, 5, 10, 17, 20, 30]) {
+      const kinds = buildStudyPlan({ guide: pharmacy, sessions, parts: ["core"], revisit: [] })
+        .flat()
+        .map((task) => task.kind)
+        .filter((kind) => kind !== "review");
+      expect(kinds).toEqual([
+        "pretest",
+        ...Array.from({ length: 12 }, () => "chapter" as const),
+        "mixed",
+        "exam",
+        "exam",
+        "exam",
+      ]);
+    }
+  });
+
   test("links the official pool and warns about the updated EPA question bank", () => {
-    expect(ham.topics.href).toBe(
+    expect(ham.topics?.href).toBe(
       "https://ncvec.org/index.php/2026-2030-technician-question-pool",
     );
     expect(ham.notice).toBeUndefined();

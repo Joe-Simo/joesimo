@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { Fragment, useState, useSyncExternalStore } from "react";
 
 import { useSiteLanguage } from "@/components/site/use-site-language";
 import {
@@ -58,19 +58,49 @@ export function StudyPlanner({
     revisit: marked,
   });
 
+  /** The chapter names are English in both languages, like the book. */
+  const withName = (text: string, chapter: number) => {
+    const name = guide.chapterNames?.[chapter - 1];
+    return name ? (
+      <>
+        {text}: <span lang="en">{name}</span>
+      </>
+    ) : (
+      text
+    );
+  };
+
   const describe = (task: StudyTask) => {
     switch (task.kind) {
-      case "chapter":
-        return t(`Chapter ${task.chapter}`, `Capítulo ${task.chapter}`);
-      case "exam":
+      case "pretest":
         return t(
-          `Practice exam ${task.label} (${guide.questionsPerExam} questions)`,
-          `Examen de práctica ${task.label} (${guide.questionsPerExam} preguntas)`,
+          `Pretest (${guide.pretest} questions)`,
+          `Prueba inicial (${guide.pretest} preguntas)`,
         );
-      case "revisit":
+      case "chapter":
+        return withName(
+          t(`Chapter ${task.chapter}`, `Capítulo ${task.chapter}`),
+          task.chapter,
+        );
+      case "mixed":
         return t(
-          `Revisit chapter ${task.chapter}`,
-          `Repasar el capítulo ${task.chapter}`,
+          `Mixed problems from all chapters (${guide.mixedProblems})`,
+          `Problemas mixtos de todos los capítulos (${guide.mixedProblems})`,
+        );
+      case "exam": {
+        const name = guide.practiceName ?? {
+          en: "Practice exam",
+          es: "Examen de práctica",
+        };
+        return t(
+          `${name.en} ${task.label} (${guide.questionsPerExam} questions)`,
+          `${name.es} ${task.label} (${guide.questionsPerExam} preguntas)`,
+        );
+      }
+      case "revisit":
+        return withName(
+          t(`Revisit chapter ${task.chapter}`, `Repasar el capítulo ${task.chapter}`),
+          task.chapter,
         );
       default:
         return t(
@@ -176,17 +206,26 @@ export function StudyPlanner({
           </fieldset>
         ) : null}
 
-        <fieldset className="study-chapters" disabled={!ready}>
+        <fieldset
+          className={
+            guide.chapterNames ? "study-chapters study-chapters-named" : "study-chapters"
+          }
+          disabled={!ready}
+        >
           <legend>
             {t(
               "Weak spots: mark chapters to revisit",
               "Puntos débiles: marca capítulos para repasar",
             )}
           </legend>
-          {Array.from({ length: guide.chapters }, (_, i) => i + 1).map((n) => (
+          {Array.from({ length: guide.chapters }, (_, i) => ({
+            n: i + 1,
+            // The visible text is part of the spoken name.
+            shown: guide.chapterNames ? `${i + 1}. ${guide.chapterNames[i]}` : `${i + 1}`,
+          })).map(({ n, shown }) => (
             <label key={`${guide.id}-${n}`}>
               <input
-                aria-label={t(`Revisit chapter ${n}`, `Repasar el capítulo ${n}`)}
+                aria-label={t(`Revisit chapter ${shown}`, `Repasar el capítulo ${shown}`)}
                 checked={marked.includes(n)}
                 onChange={(event) =>
                   setRevisit({
@@ -198,7 +237,7 @@ export function StudyPlanner({
                 }
                 type="checkbox"
               />
-              <span aria-hidden>{n}</span>
+              <span aria-hidden>{shown}</span>
             </label>
           ))}
         </fieldset>
@@ -224,8 +263,17 @@ export function StudyPlanner({
           {plan.map((session, i) => (
             <li key={i}>
               <strong>{t(`Session ${i + 1}`, `Sesión ${i + 1}`)}</strong>
-              <span>{session.map(describe).join(" · ")}</span>
-              {session.some((task) => task.kind === "exam") ? (
+              <span>
+                {session.map((task, k) => (
+                  <Fragment key={k}>
+                    {k ? " · " : null}
+                    {describe(task)}
+                  </Fragment>
+                ))}
+              </span>
+              {session.some((task) =>
+                ["exam", "pretest", "mixed"].includes(task.kind),
+              ) ? (
                 <span className="study-plan-record">
                   {t("Score or missed topic:", "Puntaje o tema fallado:")}
                 </span>

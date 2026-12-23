@@ -1,22 +1,32 @@
 export type ExamPart = "core" | "type1" | "type2" | "type3";
 
 export type StudyGuide = {
-  id: "ham" | "epa";
+  id: "ham" | "epa" | "pharmacy";
   title: string;
   /** Visible names for the Amazon links: the English paperback of one guide. */
   paperback: { en: string; es: string };
+  /** The same book in other formats, linked below the paperback. */
+  formats?: readonly { href: string; en: string; es: string }[];
   notice?: { en: string; es: string };
   /** Short reminder shown and printed above the first session. */
   planNote?: { en: string; es: string };
   isbn: string;
   amazonHref: string;
   chapters: number;
+  /** Chapter names as printed in the book. The plan shows them next to the numbers. */
+  chapterNames?: readonly string[];
+  /** Questions in the test that comes before chapter 1. */
+  pretest?: number;
+  /** Problems from all chapters, after the last chapter. */
+  mixedProblems?: number;
+  /** What the book calls its practice exams, when it uses another name. */
+  practiceName?: { en: string; es: string };
   practiceExams: readonly { label: string; part?: ExamPart }[];
   questionsPerExam: number;
   summary: { en: string; es: string };
   /** Which question pool changes the paperback manuscript was checked against. */
   edition?: { en: string; es: string };
-  topics: { href: string; en: string; es: string };
+  topics?: { href: string; en: string; es: string };
 };
 
 export const studyGuides: readonly StudyGuide[] = [
@@ -85,16 +95,73 @@ export const studyGuides: readonly StudyGuide[] = [
       es: "EPA: temas del examen de la Sección 608",
     },
   },
+  {
+    id: "pharmacy",
+    title: "Pharmacy Math, Step by Step",
+    paperback: {
+      en: "Pharmacy math paperback on Amazon",
+      es: "Libro de matemáticas de farmacia en inglés en Amazon",
+    },
+    formats: [
+      {
+        href: "https://www.amazon.com/dp/B0HQ1RZVNF",
+        en: "Kindle e-book",
+        es: "Libro electrónico Kindle",
+      },
+      {
+        href: "https://www.amazon.com/dp/B0HRV9M72M",
+        en: "Hardcover",
+        es: "Tapa dura",
+      },
+    ],
+    notice: {
+      en: "Practice math only. This book makes no claim about any certification exam, and it is not guidance for real patients or prescriptions.",
+      es: "Solo práctica de matemáticas. Este libro no afirma nada sobre ningún examen de certificación y no es una guía para pacientes ni recetas reales.",
+    },
+    planNote: {
+      en: "Take the pretest first and note the chapters you found hard. Go back to them before the practice tests.",
+      es: "Haz primero la prueba inicial y anota los capítulos que te costaron. Vuelve a ellos antes de las pruebas de práctica.",
+    },
+    isbn: "9798140881269",
+    amazonHref: "https://www.amazon.com/dp/B0HQXM1BM8",
+    chapters: 12,
+    chapterNames: [
+      "Numbers You Can Trust",
+      "Ratios, Proportions and Dimensional Analysis",
+      "Measurement Systems and Conversions",
+      "Reading Prescriptions and Medication Orders",
+      "Dosage Calculations",
+      "Days’ Supply and Quantity to Dispense",
+      "Concentrations: Percent, Ratio and Milliequivalents",
+      "Dilutions, Concentrations and Alligation",
+      "Reconstitution and Injectable Doses",
+      "IV Flow Rates and Infusions",
+      "Compounding Calculations",
+      "Business Math for the Pharmacy",
+    ],
+    pretest: 12,
+    mixedProblems: 30,
+    practiceName: { en: "Practice test", es: "Prueba de práctica" },
+    practiceExams: [1, 2, 3].map((n) => ({ label: `${n}` })),
+    questionsPerExam: 50,
+    summary: {
+      en: "Dosage calculations, days’ supply, IV flow rates and compounding for pharmacy technicians, one step at a time. 735 problems with worked solutions: a 12-question pretest, 12 chapters, 30 mixed problems and three 50-question practice tests.",
+      es: "Cálculo de dosis, días de suministro, velocidad de infusión intravenosa y fórmulas magistrales para técnicos de farmacia, paso a paso. 735 problemas con la solución desarrollada: una prueba inicial de 12 preguntas, 12 capítulos, 30 problemas mixtos y tres pruebas de práctica de 50 preguntas.",
+    },
+  },
 ];
 
 export type StudyTask =
+  | { kind: "pretest" }
   | { kind: "chapter"; chapter: number }
+  | { kind: "mixed" }
   | { kind: "exam"; label: string }
   | { kind: "revisit"; chapter: number }
   | { kind: "review" };
 
 /**
  * Spread the chapters, then the chosen practice exams, over the sessions.
+ * A pretest comes before the chapters and mixed problems come right after them.
  * Spare sessions become review. Marked chapters are revisited at the end.
  */
 export function buildStudyPlan({
@@ -109,10 +176,12 @@ export function buildStudyPlan({
   revisit: readonly number[];
 }): StudyTask[][] {
   const tasks: StudyTask[] = [
+    ...(guide.pretest ? [{ kind: "pretest" as const }] : []),
     ...Array.from({ length: guide.chapters }, (_, i) => ({
       kind: "chapter" as const,
       chapter: i + 1,
     })),
+    ...(guide.mixedProblems ? [{ kind: "mixed" as const }] : []),
     ...guide.practiceExams
       .filter((exam) => !exam.part || parts.includes(exam.part))
       .map((exam) => ({ kind: "exam" as const, label: exam.label })),

@@ -73,7 +73,7 @@ test.describe("study guides page", () => {
         language === "es" ? "Plan de estudio" : "Study planner",
       );
       const link = page.locator(".study-plan-paperback");
-      const [ham, epa] = studyGuides;
+      const [ham, epa, pharmacy] = studyGuides;
 
       for (const guide of studyGuides) {
         // The browser may put a space before the screen-reader-only title.
@@ -89,8 +89,18 @@ test.describe("study guides page", () => {
       await expect(page.locator("#epa-notice")).toBeVisible();
       await expect(page.locator("article#ham .study-notice")).toHaveCount(0);
 
-      // Both directions: Ham, then EPA, then Ham again.
-      for (const guide of [ham, epa, ham]) {
+      // Only the pharmacy book links its other formats.
+      await expect(page.locator(".study-formats")).toHaveCount(1);
+      for (const format of pharmacy.formats!) {
+        const other = page.locator(`article#pharmacy .study-formats a[href="${format.href}"]`);
+        await expect(other).toHaveAccessibleName(
+          new RegExp(`^${format[language]} ?: ${pharmacy.title}$`),
+        );
+      }
+      await expect(page.locator("#pharmacy-notice")).toHaveText(pharmacy.notice![language]);
+
+      // In every direction: Ham, EPA, pharmacy, then Ham again.
+      for (const guide of [ham, epa, pharmacy, ham]) {
         await page.getByRole("radio", { name: guide.title }).check();
         await expect(link).toHaveAttribute("href", guide.amazonHref);
         await expect(link).toHaveAccessibleName(
@@ -113,11 +123,11 @@ test.describe("study guides page", () => {
       await expect(page.locator("#planner-title")).toHaveText(
         language === "es" ? "Plan de estudio" : "Study planner",
       );
-      const [ham, epa] = studyGuides;
+      const [ham, epa, pharmacy] = studyGuides;
       const note = page.locator(".study-plan-note");
       const records = page.locator(".study-plan-record");
 
-      for (const guide of [ham, epa, ham]) {
+      for (const guide of [ham, epa, pharmacy, ham]) {
         await page.emulateMedia({ media: "screen" });
         await page.getByRole("radio", { name: guide.title }).check();
         await expect(page.locator(".study-plan li")).toHaveCount(10);
@@ -130,10 +140,13 @@ test.describe("study guides page", () => {
           await expect(note).toHaveText(guide.planNote[language]);
           await expect(page.locator(".study-plan-note + ol")).toBeVisible();
         }
-        // Only sessions with a practice exam get a line to write on.
-        const exams = page
-          .locator(".study-plan li")
-          .filter({ hasText: language === "es" ? "Examen de práctica" : "Practice exam" });
+        // Only sessions with a test get a line to write on.
+        const exams = page.locator(".study-plan li").filter({
+          hasText:
+            language === "es"
+              ? /Examen de práctica|Prueba de práctica|Prueba inicial|Problemas mixtos/
+              : /Practice exam|Practice test|Pretest|Mixed problems/,
+        });
         await expect(records).toHaveCount(await exams.count());
         for (const record of await records.all()) {
           await expect(record).toBeVisible();
@@ -143,27 +156,95 @@ test.describe("study guides page", () => {
   }
 
   for (const language of ["en", "es"] as const) {
+    test(`plans the pharmacy book by its chapters (${language})`, async ({ page }) => {
+      test.setTimeout(180_000);
+      const es = language === "es";
+      const pharmacy = studyGuides[2];
+      await page.goto(`/study-guides?lang=${language}`);
+      const plan = page.locator(".study-plan");
+
+      // The chapter list opens by keyboard and is the one in the plan.
+      const chapters = page.locator("article#pharmacy .study-toc");
+      await expect(chapters.locator("li").first()).toBeHidden();
+      await chapters.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      await expect(chapters.locator("li")).toHaveText([...pharmacy.chapterNames!]);
+      await expect(chapters.locator("li").first()).toBeVisible();
+      await expect(page.locator("article#ham .study-toc, article#epa .study-toc")).toHaveCount(0);
+
+      await page.getByRole("radio", { name: pharmacy.title }).check();
+      await page.getByRole("combobox").selectOption("20");
+      await page
+        .getByRole("checkbox", {
+          exact: true,
+          name: es
+            ? "Repasar el capítulo 5. Dosage Calculations"
+            : "Revisit chapter 5. Dosage Calculations",
+        })
+        .check();
+      const sessions = plan.locator("li");
+      await expect(sessions).toHaveCount(20);
+      await expect(sessions.first()).toContainText(
+        es ? "Prueba inicial (12 preguntas)" : "Pretest (12 questions)",
+      );
+      for (const [i, name] of pharmacy.chapterNames!.entries()) {
+        await expect(sessions.nth(i + 1)).toContainText(
+          `${es ? "Capítulo" : "Chapter"} ${i + 1}: ${name}`,
+        );
+        await expect(sessions.nth(i + 1).locator('[lang="en"]')).toHaveText(name);
+      }
+      await expect(sessions.nth(13)).toContainText(
+        es ? "Problemas mixtos de todos los capítulos (30)" : "Mixed problems from all chapters (30)",
+      );
+      await expect(sessions.nth(16)).toContainText(
+        es ? "Prueba de práctica 3 (50 preguntas)" : "Practice test 3 (50 questions)",
+      );
+      await expect(sessions.nth(17)).toContainText(
+        `${es ? "Repasar el capítulo" : "Revisit chapter"} 5: Dosage Calculations`,
+      );
+
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(
+        results.violations.filter((v) => ["critical", "serious"].includes(v.impact ?? "")),
+      ).toEqual([]);
+
+      await page.emulateMedia({ media: "print" });
+      await expect(sessions.last()).toBeVisible();
+      await expect(page.locator(".study-books")).toBeHidden();
+    });
+
     test(`fits narrow and wide screens (${language})`, async ({ page }) => {
       test.setTimeout(180_000);
       await page.goto(`/study-guides?lang=${language}`);
       await expect(page.locator("#planner-title")).toHaveText(
         language === "es" ? "Plan de estudio" : "Study planner",
       );
-      for (const textScale of ["100%", "200%"]) {
-        await page.evaluate((size) => {
-          document.documentElement.style.fontSize = size;
-        }, textScale);
-        for (const width of [320, 390, 768, 1440]) {
-          await page.setViewportSize({ width, height: 900 });
-          const clipped = await page.locator("main").evaluate((main) =>
-            [...main.querySelectorAll<HTMLElement>("h1, h2, h3, p, a, li, label, legend, button")]
-              .filter((el) => {
-                const box = el.getBoundingClientRect();
-                return box.width > 1 && (box.right > innerWidth + 1 || box.left < -1);
-              })
-              .map((el) => el.textContent),
-          );
-          expect.soft(clipped, `${width}px ${textScale}`).toEqual([]);
+      // The first guide, then the pharmacy book with its long names and open chapter list.
+      for (const guide of [studyGuides[0], studyGuides[2]]) {
+        await page.getByRole("radio", { name: guide.title }).check();
+        await page.locator(".study-toc").evaluate((el, open) => {
+          (el as HTMLDetailsElement).open = open;
+        }, Boolean(guide.chapterNames));
+        for (const textScale of ["100%", "200%"]) {
+          await page.evaluate((size) => {
+            document.documentElement.style.fontSize = size;
+          }, textScale);
+          for (const width of [320, 390, 768, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const clipped = await page.locator("main").evaluate((main) =>
+              [
+                ...main.querySelectorAll<HTMLElement>(
+                  "h1, h2, h3, p, a, li, label, legend, button, summary",
+                ),
+              ]
+                .filter((el) => {
+                  const box = el.getBoundingClientRect();
+                  return box.width > 1 && (box.right > innerWidth + 1 || box.left < -1);
+                })
+                .map((el) => el.textContent),
+            );
+            expect.soft(clipped, `${guide.id} ${width}px ${textScale}`).toEqual([]);
+          }
         }
       }
     });
@@ -394,7 +475,7 @@ test.describe("study guides without scripts", () => {
 
   test("keeps the text, sample plan and Amazon links", async ({ page }) => {
     await page.goto("/study-guides");
-    await expect(page.locator(".study-buy")).toHaveCount(2);
+    await expect(page.locator(".study-buy")).toHaveCount(3);
     await expect(page.locator("#lookup-id")).toBeDisabled();
     await expect(page.locator(".study-lookup button")).toBeDisabled();
     await expect(page.locator(".study-plan-paperback")).toHaveAttribute(

@@ -8,9 +8,9 @@ import { studyGuides } from "@/lib/study-guides";
 
 import { StudyTools } from "./study-tools";
 
-const title = "Technician ham and EPA 608 study guides, printable planner";
+const title = "Technician ham, EPA 608 and pharmacy math study guides";
 const description =
-  "Technician ham radio and EPA 608 exam study: a free printable study planner and two independent English paperback guides by Joe Simo.";
+  "Technician ham radio, EPA 608 and pharmacy technician math: a free printable study planner and three independent guides in English by Joe Simo.";
 
 export const metadata: Metadata = {
   title,
@@ -54,8 +54,8 @@ export default function StudyGuidesPage() {
             </h1>
             <p>
               <T
-                en="Plan your Technician ham radio or EPA 608 exam study and print the plan. It follows two independent guides written in English by Joe Simo."
-                es="Planifica tu estudio para el examen Technician de radioaficionado o el EPA 608 e imprime el plan. Sigue dos guías independientes escritas en inglés por Joe Simo."
+                en="Plan your study for the Technician ham radio exam, the EPA 608 exam or pharmacy technician math, and print the plan. It follows three independent guides written in English by Joe Simo."
+                es="Planifica tu estudio para el examen Technician de radioaficionado, el EPA 608 o las matemáticas de técnico de farmacia, e imprime el plan. Sigue tres guías independientes escritas en inglés por Joe Simo."
               />
             </p>
           </header>
@@ -85,6 +85,21 @@ export default function StudyGuidesPage() {
                     />
                   </a>
                 ) : null}
+                {guide.chapterNames ? (
+                  <details className="study-toc">
+                    <summary>
+                      <T
+                        en={`See the ${guide.chapters} chapters`}
+                        es={`Ver los ${guide.chapters} capítulos (en inglés)`}
+                      />
+                    </summary>
+                    <ol lang="en">
+                      {guide.chapterNames.map((name) => (
+                        <li key={name}>{name}</li>
+                      ))}
+                    </ol>
+                  </details>
+                ) : null}
                 {guide.notice ? (
                   <p className="study-notice" id={`${guide.id}-notice`}>
                     <T en={guide.notice.en} es={guide.notice.es} />
@@ -101,9 +116,25 @@ export default function StudyGuidesPage() {
                     <T en={guide.paperback.en} es={guide.paperback.es} />
                     <span className="sr-only">: {guide.title}</span>
                   </a>
-                  <a className="study-source" href={guide.topics.href}>
-                    <T en={guide.topics.en} es={guide.topics.es} />
-                  </a>
+                  {guide.formats ? (
+                    <p className="study-formats">
+                      <T
+                        en="Also in English on Amazon:"
+                        es="También en inglés en Amazon:"
+                      />
+                      {guide.formats.map((format) => (
+                        <a className="study-source" href={format.href} key={format.href}>
+                          <T en={format.en} es={format.es} />
+                          <span className="sr-only">: {guide.title}</span>
+                        </a>
+                      ))}
+                    </p>
+                  ) : null}
+                  {guide.topics ? (
+                    <a className="study-source" href={guide.topics.href}>
+                      <T en={guide.topics.en} es={guide.topics.es} />
+                    </a>
+                  ) : null}
                 </div>
               </article>
             ))}
