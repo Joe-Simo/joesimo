@@ -12,7 +12,7 @@ describe("study planner", () => {
     ]);
   });
 
-  test("links the official pool and warns about the EPA exam version", () => {
+  test("links the official pool and warns about the updated EPA question bank", () => {
     expect(ham.topics.href).toBe(
       "https://ncvec.org/index.php/2026-2030-technician-question-pool",
     );
@@ -24,9 +24,11 @@ describe("study planner", () => {
     for (const language of ["en", "es"] as const) {
       expect(ham.summary[language]).toMatch(/16 .*409 .*4 .*35/);
       expect(epa.summary[language]).toMatch(/25.*11 .*360 .*8/);
-      expect(epa.notice?.[language]).toBeTruthy();
       expect(epa.planNote?.[language]).toBeTruthy();
     }
+    // Stays true before and after providers drop the previous bank.
+    expect(epa.notice?.en).toMatch(/^From January 2027.*hasn’t been verified/);
+    expect(epa.notice?.es).toMatch(/^A partir de enero de 2027.*No se ha verificado/);
   });
 
   test("keeps every chapter and chosen exam exactly once for any length", () => {

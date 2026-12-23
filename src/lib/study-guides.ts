@@ -54,12 +54,12 @@ export const studyGuides: readonly StudyGuide[] = [
       es: "Libro EPA 608 en inglés en Amazon",
     },
     notice: {
-      en: "Before you buy, check which exam version your testing provider uses. Compare its topics with this guide. Coverage of the updated question bank hasn’t been verified.",
-      es: "Antes de comprar, consulta qué versión del examen usa tu proveedor. Compara sus temas con esta guía. No se ha verificado si cubre el banco de preguntas actualizado.",
+      en: "From January 2027, testing providers use only the updated EPA 608 question bank. Coverage of it in this guide hasn’t been verified. Before you buy, compare your provider’s topics with this guide.",
+      es: "A partir de enero de 2027, los proveedores del examen usan solo el banco de preguntas actualizado de EPA 608. No se ha verificado si esta guía lo cubre. Antes de comprar, compara los temas de tu proveedor con esta guía.",
     },
     planNote: {
-      en: "Before Session 1: confirm your exam version with your testing provider and compare its topics with this guide.",
-      es: "Antes de la sesión 1: confirma la versión del examen con tu proveedor y compara sus temas con esta guía.",
+      en: "Before Session 1: ask your testing provider for its current exam topics and compare them with this guide.",
+      es: "Antes de la sesión 1: pide a tu proveedor los temas actuales del examen y compáralos con esta guía.",
     },
     isbn: "9798141016844",
     amazonHref: "https://www.amazon.com/dp/B0HQY81J3G",
