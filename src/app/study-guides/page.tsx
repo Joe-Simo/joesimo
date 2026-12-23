@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { socialChannels } from "@/lib/site-data";
 import { studyGuides } from "@/lib/study-guides";
 
-import { StudyPlanner } from "./study-planner";
+import { StudyTools } from "./study-tools";
 
 const title = "Technician ham and EPA 608 study guides, printable planner";
 const description =
@@ -77,6 +77,14 @@ export default function StudyGuidesPage() {
                     <T en={guide.edition.en} es={guide.edition.es} />
                   </p>
                 ) : null}
+                {guide.id === "ham" ? (
+                  <a className="study-source study-lookup-link" href="#lookup">
+                    <T
+                      en="Missed a question? Find its chapter"
+                      es="¿Fallaste una pregunta? Busca su capítulo"
+                    />
+                  </a>
+                ) : null}
                 {guide.notice ? (
                   <p className="study-notice" id={`${guide.id}-notice`}>
                     <T en={guide.notice.en} es={guide.notice.es} />
@@ -101,7 +109,7 @@ export default function StudyGuidesPage() {
             ))}
           </div>
 
-          <StudyPlanner />
+          <StudyTools />
         </div>
       </main>
 

@@ -11,6 +11,8 @@ import {
   type StudyTask,
 } from "@/lib/study-guides";
 
+import type { RevisitMarks } from "./study-tools";
+
 const sessionPresets = [
   { sessions: 5, en: "1 week (5 sessions)", es: "1 semana (5 sesiones)" },
   { sessions: 10, en: "2 weeks (10 sessions)", es: "2 semanas (10 sesiones)" },
@@ -25,7 +27,13 @@ const examParts = [
 
 const subscribeNever = () => () => {};
 
-export function StudyPlanner() {
+export function StudyPlanner({
+  revisit,
+  setRevisit,
+}: {
+  revisit: RevisitMarks;
+  setRevisit: (marks: RevisitMarks) => void;
+}) {
   const es = useSiteLanguage() === "es";
   const t = (en: string, spanish: string) => (es ? spanish : en);
   // Controls stay disabled until scripts run, so they never look usable without them.
@@ -41,7 +49,6 @@ export function StudyPlanner() {
     "type2",
     "type3",
   ]);
-  const [revisit, setRevisit] = useState<Record<string, number[]>>({});
   const guide = studyGuides.find((item) => item.id === guideId)!;
   const marked = revisit[guide.id] ?? [];
   const plan = buildStudyPlan({
