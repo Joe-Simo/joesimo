@@ -72,6 +72,11 @@ export default function StudyGuidesPage() {
                   {" · ISBN "}
                   {guide.isbn}
                 </p>
+                {guide.edition ? (
+                  <p className="study-edition">
+                    <T en={guide.edition.en} es={guide.edition.es} />
+                  </p>
+                ) : null}
                 {guide.notice ? (
                   <p className="study-notice" id={`${guide.id}-notice`}>
                     <T en={guide.notice.en} es={guide.notice.es} />

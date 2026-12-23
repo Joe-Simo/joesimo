@@ -14,6 +14,8 @@ export type StudyGuide = {
   practiceExams: readonly { label: string; part?: ExamPart }[];
   questionsPerExam: number;
   summary: { en: string; es: string };
+  /** Which question pool changes the paperback manuscript was checked against. */
+  edition?: { en: string; es: string };
   topics: { href: string; en: string; es: string };
 };
 
@@ -33,6 +35,10 @@ export const studyGuides: readonly StudyGuide[] = [
     summary: {
       en: "The official question pool is free. This book helps you learn it: 16 short chapter summaries, explanations for 409 pool questions and 4 untimed 35-question practice exams.",
       es: "El banco oficial de preguntas es gratuito. Este libro te ayuda a aprenderlo: 16 resúmenes breves de capítulo, explicaciones de 409 preguntas del banco y 4 exámenes de práctica de 35 preguntas sin límite de tiempo.",
+    },
+    edition: {
+      en: "The paperback manuscript includes all four wording changes made to the official pool on February 19, 2026.",
+      es: "El manuscrito del libro en rústica incluye los cuatro cambios de redacción hechos al banco oficial el 19 de febrero de 2026.",
     },
     topics: {
       href: "https://ncvec.org/index.php/2026-2030-technician-question-pool",

@@ -66,6 +66,10 @@ test.describe("study guides page", () => {
         await expect(card).toHaveAccessibleName(name);
         await expect(card).toHaveAttribute("href", guide.amazonHref);
       }
+      await expect(page.locator("article#ham .study-edition")).toHaveText(
+        ham.edition![language],
+      );
+      await expect(page.locator("article#epa .study-edition")).toHaveCount(0);
       await expect(page.locator("#epa-notice")).toBeVisible();
       await expect(page.locator("article#ham .study-notice")).toHaveCount(0);
 

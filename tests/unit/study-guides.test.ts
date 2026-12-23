@@ -18,6 +18,9 @@ describe("study planner", () => {
     );
     expect(ham.notice).toBeUndefined();
     expect(ham.planNote).toBeUndefined();
+    expect(ham.edition?.en).toContain("paperback manuscript");
+    expect(ham.edition?.es).toContain("manuscrito del libro en rústica");
+    expect(epa.edition).toBeUndefined();
     for (const language of ["en", "es"] as const) {
       expect(ham.summary[language]).toMatch(/16 .*409 .*4 .*35/);
       expect(epa.summary[language]).toMatch(/25.*11 .*360 .*8/);
